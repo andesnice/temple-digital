@@ -4,6 +4,7 @@
 
 - 根因：n8n 公開清單回應設了 `Cache-Control: public, max-age=300`，瀏覽器最多可沿用五分鐘舊清單；Notion 與 n8n 即時查詢本身已排除取消勾選的專案。
 - 已將 n8n 回應改為 `no-store`、網站 `fetch` 設為 `cache: 'no-store'`。用「韋銘個人網站」測試勾選時 API 有該筆，取消勾選後下一次查詢即為零；測試後維持未勾選。
+- 修正提交 `53f3baa` 已發布，正式網站 HTTP 200 且 HTML 含 `cache: 'no-store'`；正式 API 回應 `Cache-Control: no-store`。
 
 ## 2026-11-29 既有六專案改由 Notion 控制
 
