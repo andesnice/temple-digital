@@ -15,7 +15,7 @@
       "id": "a17115d6-5b84-43d8-aab2-f32ac42ab37e", "name": "Public Fields Only", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [700, 300]
     },
     {
-      "parameters": {"respondWith": "json", "responseBody": "={{ $json }}", "options": {"responseCode": 200, "responseHeaders": {"entries": [{"name": "Access-Control-Allow-Origin", "value": "https://andesnice.github.io"}, {"name": "Cache-Control", "value": "public, max-age=300"}, {"name": "X-Content-Type-Options", "value": "nosniff"}]}}},
+      "parameters": {"respondWith": "json", "responseBody": "={{ $json }}", "options": {"responseCode": 200, "responseHeaders": {"entries": [{"name": "Access-Control-Allow-Origin", "value": "https://andesnice.github.io"}, {"name": "Cache-Control", "value": "no-store"}, {"name": "X-Content-Type-Options", "value": "nosniff"}]}}},
       "id": "9c105c0f-bfa5-4cb2-a0eb-bfa1d47487b6", "name": "Respond Public JSON", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.4, "position": [940, 300]
     }
   ],

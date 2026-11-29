@@ -110,7 +110,7 @@
     const grid=document.getElementById('public-projects-grid');
     const message=document.getElementById('public-projects-message');
     try{
-      const response=await fetch('https://zero-n8n.duckdns.org/webhook/personal-site-projects-v1',{headers:{Accept:'application/json'}});
+      const response=await fetch('https://zero-n8n.duckdns.org/webhook/personal-site-projects-v1',{cache:'no-store',headers:{Accept:'application/json'}});
       if(!response.ok)throw new Error('Project feed unavailable');
       const data=await response.json();
       if(!Array.isArray(data.projects))throw new Error('Invalid project feed');
