@@ -14,6 +14,7 @@
 - n8n 流程 `NdKu11wzSJx81ars` 已啟用，公開 GET `/webhook/personal-site-projects-v1`；僅輸出勾選專案的標題、摘要、連結及專案類型。流程設定備份在 `workflows/notion-projects-public.json`。
 - 實測勾選「韋銘個人網站」時公開 API 回傳該筆；取消勾選後回傳空清單。測試用摘要與連結已清除；目前未指定任何正式公開專案。
 - 個人網站「近期專案」下新增自動清單，聯絡區新增 LINE ID `andesnice`。
+- 網站內容提交 `66a5405` 已發布；正式網址 HTTP 200，實際瀏覽器回讀顯示空清單提示與 LINE 入口，原有「龍蝦新手安裝包」連結仍在。n8n 執行紀錄 `129862` 為 success，正式 API 回應 HTTP 200 且 CORS 限定網站網域。
 
 ## 2026-11-17 森林風格更新
 
