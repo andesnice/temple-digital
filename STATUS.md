@@ -8,6 +8,12 @@
 
 - 發布驗證：內容提交 `5f10fae` 已推送 main；[GitHub Pages 部署工作 44267635234](https://github.com/andesnice/temple-digital/actions/runs/44267635234) 為 `completed / success`。正式網址 HTTP 200，HTML 與本機逐字相同（統一換行後），含安裝包連結；安裝包倉庫公開頁 HTTP 200。
 - 未驗證：新區塊在桌機／手機實際畫面的目視檢查（本輪瀏覽器只取得縮小的整頁截圖，看不清細節，未做橫向溢出量測）；沿用既有 .lab-highlight 與 .notion-link 樣式，未新增 CSS，風險低。
+## 2026-11-29 Notion 專案同步與 LINE 聯絡
+
+- Notion「專案」資料庫新增「發布在個人網頁」勾選欄，以及「網站摘要」「網站連結」。
+- n8n 流程 `NdKu11wzSJx81ars` 已啟用，公開 GET `/webhook/personal-site-projects-v1`；僅輸出勾選專案的標題、摘要、連結及專案類型。流程設定備份在 `workflows/notion-projects-public.json`。
+- 實測勾選「韋銘個人網站」時公開 API 回傳該筆；取消勾選後回傳空清單。測試用摘要與連結已清除；目前未指定任何正式公開專案。
+- 個人網站「近期專案」下新增自動清單，聯絡區新增 LINE ID `andesnice`。
 
 ## 2026-11-17 森林風格更新
 
@@ -89,3 +95,4 @@
 ## 2026-09-28 後續建議
 
 1. 後續若取得不含個資的真實系統畫面，可逐步取代首頁的介面示意圖。
+

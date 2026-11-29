@@ -1,0 +1,26 @@
+{
+  "name": "個人網站｜Notion 勾選專案公開清單",
+  "nodes": [
+    {
+      "parameters": {"httpMethod": "GET", "path": "personal-site-projects-v1", "authentication": "none", "responseMode": "responseNode", "options": {"allowedOrigins": "https://andesnice.github.io"}},
+      "id": "b63e2241-735c-4aac-b6c9-1df85a140f01", "name": "Public Projects GET", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [220, 300], "webhookId": "d61de0d8-c9ee-4250-ab5c-9302ae50d5a1"
+    },
+    {
+      "parameters": {"resource": "databasePage", "operation": "getAll", "dataSourceId": {"__rl": true, "value": "3078db83-bd93-8069-ac23-000b7552909b", "mode": "id"}, "returnAll": true, "simple": false, "options": {}, "filterType": "json", "filterJson": "{\"property\":\"發布在個人網頁\",\"checkbox\":{\"equals\":true}}"},
+      "id": "bc63c1e7-7400-433e-9bea-4040daf46227", "name": "Query Published Projects", "type": "n8n-nodes-base.notion", "typeVersion": 3, "position": [460, 300], "alwaysOutputData": true,
+      "credentials": {"notionApi": {"id": "GQXAagfHT864gK5q", "name": "Notion account"}}
+    },
+    {
+      "parameters": {"jsCode": "const plain = (v) => Array.isArray(v) ? v.map(x => x.plain_text ?? x.text?.content ?? '').join('') : (typeof v === 'string' ? v : '');\nconst cleanUrl = (v) => { try { return typeof v === 'string' \u0026\u0026 /^https?:\\/\\//i.test(v) ? v : ''; } catch { return ''; } };\nconst projects = $input.all().map(({json:p}) => { const f = p.properties ?? {}; return { title: plain(f['個人目標']?.title).trim(), summary: plain(f['網站摘要']?.rich_text).trim(), url: cleanUrl(f['網站連結']?.url), category: (f['專案類型']?.multi_select ?? []).map(x => x.name).join(' · ') }; }).filter(p => p.title).sort((a,b) => a.title.localeCompare(b.title, 'zh-Hant'));\nreturn [{json:{projects}}];"},
+      "id": "a17115d6-5b84-43d8-aab2-f32ac42ab37e", "name": "Public Fields Only", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [700, 300]
+    },
+    {
+      "parameters": {"respondWith": "json", "responseBody": "={{ $json }}", "options": {"responseCode": 200, "responseHeaders": {"entries": [{"name": "Access-Control-Allow-Origin", "value": "https://andesnice.github.io"}, {"name": "Cache-Control", "value": "public, max-age=300"}, {"name": "X-Content-Type-Options", "value": "nosniff"}]}}},
+      "id": "9c105c0f-bfa5-4cb2-a0eb-bfa1d47487b6", "name": "Respond Public JSON", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.4, "position": [940, 300]
+    }
+  ],
+  "connections": {"Public Projects GET": {"main": [[{"node": "Query Published Projects", "type": "main", "index": 0}]]}, "Query Published Projects": {"main": [[{"node": "Public Fields Only", "type": "main", "index": 0}]]}, "Public Fields Only": {"main": [[{"node": "Respond Public JSON", "type": "main", "index": 0}]]}},
+  "settings": {"executionOrder": "v1"}
+}
+
+

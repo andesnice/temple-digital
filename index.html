@@ -56,6 +56,7 @@
   .work-card,.journey,.process-card,.lab-card,.faq,.service-box,.proof-grid{border-color:#d4e2d4}
   .work-note{background:#dce9db;color:#365541}.lab-highlight{background:#deecdf}
   .notion-link{background:#f1f6ee}.contact-links a{border-color:#61836b}footer{background:#10251e;color:#a9c0ab}
+  .public-projects{margin-top:54px}.public-projects h3{font-size:26px}.public-projects .lead{margin:8px 0 22px;font-size:15px}.public-projects .recent-grid{margin-top:0}.public-projects .work-card{display:flex;flex-direction:column}.public-projects .work-card h4{font-size:22px;line-height:1.35;margin-top:12px}.public-projects .work-card p{flex:1}.public-projects .project-link{display:inline-flex;align-items:center;gap:7px;margin-top:18px;color:var(--jade);font-weight:800}.public-projects .project-link:hover{text-decoration:underline}.public-projects .project-message{color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
@@ -80,6 +81,7 @@
       <article class="work-card recent-card"><div class="work-top"><span class="recent-date">05 / 活動整合</span><span class="badge badge-live">已部署</span></div><h3>海洋宗教文化活動報名</h3><p>整合活動海報、參與方案、隨喜發心與匯款資料。後台以個人帳號登入，讓報名、收款與管理接在同一套流程裡。</p><div class="work-proof"><span>方案與隨喜整合</span><span>後端重算金額</span><span>個人帳號後台</span></div><p class="project-status">已上線；報名與計價已實測，個人登入流程持續驗收中。</p></article>
       <article class="work-card recent-card"><div class="work-top"><span class="recent-date">06 / 生活自動化</span><span class="badge badge-ready">已部署・待手機驗收</span></div><h3>LINE AI 一句話記帳</h3><p>用平常說話的方式記消費，AI 整理日期、金額、分類與付款方式；資料不足會接著問，確認後才寫入 Notion。</p><div class="work-proof"><span>口語解析</span><span>追問保留上下文</span><span>確認後入帳</span></div><p class="project-status">AI 解析與追問已驗證；手機卡片顯示及確認入帳待驗收。</p></article>
     </div>
+    <div class="public-projects" aria-labelledby="public-projects-title"><h3 id="public-projects-title">更多公開專案</h3><p class="lead">從 Notion 專案資料庫同步，勾選發布後會自動顯示在這裡。</p><p class="project-message" id="public-projects-message" role="status">正在讀取公開專案…</p><div class="recent-grid" id="public-projects-grid" hidden></div></div>
   </div></section>
 
   <section id="case"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Flagship case</div><h2>不是一套工具，<br>是整間廟的工作路徑。</h2></div><p class="lead">玄門真宗的系統不是一次做完，而是從真實現場長出來：哪裡重複抄、哪裡容易漏、哪裡對不起來，就把那一段接起來。</p></div>
@@ -107,8 +109,37 @@
 
   <section id="faq"><div class="wrap"><div class="eyebrow">Common questions</div><h2>先回答最常被問的三件事。</h2><div class="faq-grid"><article class="faq"><h3>老人家或志工不會用怎麼辦？</h3><p>系統是做給現場的人用，不是做給工程師看。能少一步就少一步，手機字體與按鈕也會照實際使用者調整。</p></article><article class="faq"><h3>是不是一次要做整套？</h3><p>不用。先從最耗時間、最容易出錯的一段開始；確認真的有用，再把下一個模組接上去。</p></article><article class="faq"><h3>做好之後壞掉怎麼辦？</h3><p>買斷建置包含三個月問題保固。系統、版本與規格也會留下紀錄，不把廟方綁在一個只有我知道的黑盒子裡。</p></article></div></div></section>
 
-  <section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Let's talk</div><h2>先說說廟裡最頭痛的那一段。</h2><p class="lead">不用先想好要買什麼系統。把現在最亂、最花時間、最容易出錯的地方說給我聽，我先幫你判斷適不適合自動化。</p><div class="contact-links"><a href="mailto:andesnice@gmail.com">✉ Email</a><a href="https://www.facebook.com/ye.zi.9279" target="_blank" rel="noopener">Facebook</a><a href="https://www.threads.com/@andesnice" target="_blank" rel="noopener">Threads</a><a href="https://www.instagram.com/andesnice/" target="_blank" rel="noopener">Instagram</a></div></div></section>
+  <section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Let's talk</div><h2>先說說廟裡最頭痛的那一段。</h2><p class="lead">不用先想好要買什麼系統。把現在最亂、最花時間、最容易出錯的地方說給我聽，我先幫你判斷適不適合自動化。</p><div class="contact-links"><a href="mailto:andesnice@gmail.com">✉ Email</a><a href="https://line.me/ti/p/~andesnice" target="_blank" rel="noopener noreferrer">LINE ID：andesnice</a><a href="https://www.facebook.com/ye.zi.9279" target="_blank" rel="noopener">Facebook</a><a href="https://www.threads.com/@andesnice" target="_blank" rel="noopener">Threads</a><a href="https://www.instagram.com/andesnice/" target="_blank" rel="noopener">Instagram</a></div></div></section>
 </main>
 <footer>© 2026 韋銘｜宮廟數位化維護工程師</footer>
+<script>
+  (async function loadPublicProjects(){
+    const grid=document.getElementById('public-projects-grid');
+    const message=document.getElementById('public-projects-message');
+    try{
+      const response=await fetch('https://zero-n8n.duckdns.org/webhook/personal-site-projects-v1',{headers:{Accept:'application/json'}});
+      if(!response.ok)throw new Error('Project feed unavailable');
+      const data=await response.json();
+      if(!Array.isArray(data.projects))throw new Error('Invalid project feed');
+      for(const item of data.projects){
+        if(!item || typeof item.title!=='string' || !item.title.trim())continue;
+        const card=document.createElement('article');card.className='work-card';
+        if(typeof item.category==='string' && item.category.trim()){
+          const tag=document.createElement('span');tag.className='recent-date';tag.textContent=item.category;card.append(tag);
+        }
+        const title=document.createElement('h4');title.textContent=item.title;card.append(title);
+        if(typeof item.summary==='string' && item.summary.trim()){
+          const summary=document.createElement('p');summary.textContent=item.summary;card.append(summary);
+        }
+        if(typeof item.url==='string' && /^https?:\/\//i.test(item.url)){
+          const link=document.createElement('a');link.className='project-link';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='查看專案 →';card.append(link);
+        }
+        grid.append(card);
+      }
+      if(grid.children.length){grid.hidden=false;message.hidden=true;}
+      else message.textContent='目前還沒有勾選發布的專案。';
+    }catch{message.textContent='公開專案暫時無法載入，請稍後再試。';}
+  })();
+</script>
 </body>
 </html>
