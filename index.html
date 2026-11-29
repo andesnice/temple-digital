@@ -56,7 +56,7 @@
   .work-card,.journey,.process-card,.lab-card,.faq,.service-box,.proof-grid{border-color:#d4e2d4}
   .work-note{background:#dce9db;color:#365541}.lab-highlight{background:#deecdf}
   .notion-link{background:#f1f6ee}.contact-links a{border-color:#61836b}footer{background:#10251e;color:#a9c0ab}
-  .public-projects{margin-top:54px}.public-projects h3{font-size:26px}.public-projects .lead{margin:8px 0 22px;font-size:15px}.public-projects .recent-grid{margin-top:0}.public-projects .work-card{display:flex;flex-direction:column}.public-projects .work-card h4{font-size:22px;line-height:1.35;margin-top:12px}.public-projects .work-card p{flex:1}.public-projects .project-link{display:inline-flex;align-items:center;gap:7px;margin-top:18px;color:var(--jade);font-weight:800}.public-projects .project-link:hover{text-decoration:underline}.public-projects .project-message{color:var(--muted);font-size:15px}
+  #public-projects-grid .work-card{display:flex;flex-direction:column}#public-projects-grid .work-card h3{font-size:22px;line-height:1.35;margin-top:12px}#public-projects-grid .work-card p{flex:1}#public-projects-grid .project-link{display:inline-flex;align-items:center;gap:7px;margin-top:18px;color:var(--jade);font-weight:800}#public-projects-grid .project-link:hover{text-decoration:underline}.project-message{color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
@@ -72,16 +72,9 @@
   <div class="proof-strip"><div class="wrap proof-grid"><div class="proof-item"><b>10 個</b><span>活動資料來源<br>集中彙整</span></div><div class="proof-item"><b>32 → 9 秒</b><span>每日關帳首次載入<br>實測改善</span></div><div class="proof-item"><b>數百筆</b><span>跨活動資料<br>一次核對</span></div><div class="proof-item"><b>3 個月</b><span>買斷建置後<br>問題由我負責</span></div></div></div>
 
   <section class="alt" id="recent" aria-labelledby="recent-title"><div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">Recent projects / 2026.10</div><h2 id="recent-title">最近，把這些現場問題<br>做成了系統。</h2><p class="recent-update">專案紀錄整理至 <time datetime="2026-10-11">2026 年 10 月 11 日</time></p></div><p class="lead">從一張單裡的多位對象，到日常收支與一句話記帳。每個專案都從實際工作出發，也持續依使用回饋調整。</p></div>
-    <div class="recent-grid">
-      <article class="work-card recent-card"><div class="work-top"><span class="recent-date">01 / 日常財務</span><span class="badge badge-live">已部署</span></div><h3>收支流水帳系統</h3><p>把零散的收入、支出集中登記，依院別與人員查詢。一般同工與財務人員分工處理入帳，修改也留下紀錄。</p><div class="work-proof"><span>個人帳號登入</span><span>入帳分權</span><span>異動追蹤</span></div><p class="project-status">已上線；收支與分權已實測，最新查詢優化持續驗收中。</p></article>
-      <article class="work-card recent-card"><div class="work-top"><span class="recent-date">02 / 複合報名</span><span class="badge badge-live">已部署・持續改版</span></div><h3>祖先超渡報名系統</h3><p>一張報名單可管理多位祖先與不同認供明細，依身分、方案與次序計價。總額集中在訂單，方便後台核對。</p><div class="work-proof"><span>訂單與明細分開</span><span>多種計價規則</span><span>後台補登</span></div><p class="project-status">報名系統已上線；新版視覺已完成本機檢查，準備發布。</p></article>
-      <article class="work-card recent-card"><div class="work-top"><span class="recent-date">03 / 認供管理</span><span class="badge badge-live">已部署</span></div><h3>祭祖公桌認供系統</h3><p>把供品設定、每筆認供與訂單分開管理，依募集目標顯示進度；後台彙整品項與隨喜發心，方便核對及採購。</p><div class="work-proof"><span>品項集中設定</span><span>募集進度</span><span>採購彙總</span></div><p class="project-status">已上線；新增隨喜發心功能的完整送單仍待驗收。</p></article>
-      <article class="work-card recent-card"><div class="work-top"><span class="recent-date">04 / 點燈服務</span><span class="badge badge-live">已部署</span></div><h3>藥師燈報名系統</h3><p>同一張單可新增多位點燈對象，逐盞計算金額。手機用步驟引導填寫，桌機可對照活動說明與表單。</p><div class="work-proof"><span>多位點燈對象</span><span>填寫進度</span><span>送出前確認</span></div><p class="project-status">已上線；資料讀寫已實測，新版表單的完整送單仍待驗收。</p></article>
-      <article class="work-card recent-card"><div class="work-top"><span class="recent-date">05 / 活動整合</span><span class="badge badge-live">已部署</span></div><h3>海洋宗教文化活動報名</h3><p>整合活動海報、參與方案、隨喜發心與匯款資料。後台以個人帳號登入，讓報名、收款與管理接在同一套流程裡。</p><div class="work-proof"><span>方案與隨喜整合</span><span>後端重算金額</span><span>個人帳號後台</span></div><p class="project-status">已上線；報名與計價已實測，個人登入流程持續驗收中。</p></article>
-      <article class="work-card recent-card"><div class="work-top"><span class="recent-date">06 / 生活自動化</span><span class="badge badge-ready">已部署・待手機驗收</span></div><h3>LINE AI 一句話記帳</h3><p>用平常說話的方式記消費，AI 整理日期、金額、分類與付款方式；資料不足會接著問，確認後才寫入 Notion。</p><div class="work-proof"><span>口語解析</span><span>追問保留上下文</span><span>確認後入帳</span></div><p class="project-status">AI 解析與追問已驗證；手機卡片顯示及確認入帳待驗收。</p></article>
-    </div>
-    <div class="public-projects" aria-labelledby="public-projects-title"><h3 id="public-projects-title">更多公開專案</h3><p class="lead">從 Notion 專案資料庫同步，勾選發布後會自動顯示在這裡。</p><p class="project-message" id="public-projects-message" role="status">正在讀取公開專案…</p><div class="recent-grid" id="public-projects-grid" hidden></div></div>
+    <div class="section-head"><div><div class="eyebrow">Projects</div><h2 id="recent-title">公開專案</h2></div><p class="lead">從實際工作出發，把現場問題做成可以持續維護的系統。下方內容由 Notion 專案資料庫同步。</p></div>
+    <p class="project-message" id="public-projects-message" role="status">正在讀取公開專案…</p>
+    <div class="recent-grid" id="public-projects-grid" hidden></div>
   </div></section>
 
   <section id="case"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Flagship case</div><h2>不是一套工具，<br>是整間廟的工作路徑。</h2></div><p class="lead">玄門真宗的系統不是一次做完，而是從真實現場長出來：哪裡重複抄、哪裡容易漏、哪裡對不起來，就把那一段接起來。</p></div>
@@ -127,7 +120,7 @@
         if(typeof item.category==='string' && item.category.trim()){
           const tag=document.createElement('span');tag.className='recent-date';tag.textContent=item.category;card.append(tag);
         }
-        const title=document.createElement('h4');title.textContent=item.title;card.append(title);
+        const title=document.createElement('h3');title.textContent=item.title;card.append(title);
         if(typeof item.summary==='string' && item.summary.trim()){
           const summary=document.createElement('p');summary.textContent=item.summary;card.append(summary);
         }
@@ -137,7 +130,7 @@
         grid.append(card);
       }
       if(grid.children.length){grid.hidden=false;message.hidden=true;}
-      else message.textContent='目前還沒有勾選發布的專案。';
+      else message.textContent='目前尚無公開專案。';
     }catch{message.textContent='公開專案暫時無法載入，請稍後再試。';}
   })();
 </script>

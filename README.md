@@ -28,4 +28,4 @@
 
 個人網站的「更多公開專案」由 n8n 唯讀查詢 Notion「專案」資料庫。每筆專案可填「網站摘要」「網站連結」，再勾選「發布在個人網頁」；重新載入網站後即會顯示。取消勾選後便不再顯示。公開資料僅包含專案標題、網站摘要、網站連結與專案類型，不讀取內部現況、客戶、任務或日誌。
 
-n8n 流程原始設定見 [workflows/notion-projects-public.json](workflows/notion-projects-public.json)。流程需維持啟用、Notion 憑證需能讀取「專案」資料庫。網站目前仍保留原本的六張近期專案卡；勾選的 Notion 專案出現在其下方。
+n8n 流程原始設定見 [workflows/notion-projects-public.json](workflows/notion-projects-public.json)。流程需維持啟用、Notion 憑證需能讀取「專案」資料庫。網站「公開專案」區由勾選的 Notion 專案直接產生；未填網站連結時只顯示標題與摘要。
