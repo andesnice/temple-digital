@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muse 接上 Discord：從 401 到離線仍能回覆｜韋銘實作筆記</title>
+  <meta name="description" content="Muse 串接 Discord 的踩坑整理：Bot 授權格式、加入伺服器、私人頻道權限、身分組觸發，以及 REST 輪詢與離線狀態的差別。">
+  <meta name="theme-color" content="#142b24">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Muse 接上 Discord：從 401 到離線仍能回覆">
+  <meta property="og:description" content="Bot 不回話，問題不一定是 Token 壞掉。把授權、權限與執行方式分開排查。">
+  <meta property="og:url" content="https://andesnice.github.io/temple-digital/notes/muse-discord-setup/">
+  <link rel="canonical" href="https://andesnice.github.io/temple-digital/notes/muse-discord-setup/">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<nav class="site-nav" aria-label="主要導覽"><div class="wrap nav-inner">
+  <a class="brand" href="../../" aria-label="韋銘個人網站首頁">韋<span>銘</span></a>
+  <div class="nav-links"><a class="nav-home" href="../../">個人網站</a><a href="../../#recent">近期專案</a><a href="../" aria-current="location">實作筆記</a><a class="nav-contact" href="../../#contact">聊聊需求</a></div>
+</div></nav>
+<main id="main" class="wrap">
+  <header class="article-header">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="../../">首頁</a><span aria-hidden="true">/</span><a href="../">實作筆記</a><span aria-hidden="true">/</span><span>踩坑紀錄</span></nav>
+    <div class="meta"><span class="tag">踩坑紀錄</span><time datetime="2026-12-16">2026.12.16</time><span>Discord · AI 助理</span></div>
+    <h1>Muse 接上 Discord：<br>從 401 到<em>離線仍能回覆</em></h1>
+    <p class="dek">以為是 Token 壞掉，結果是授權格式；以為沒加入，結果只是離線。這次串接提醒我：先把身分、權限、觸發與執行方式分開，才不會一直修錯地方。</p>
+    <div class="meta"><span>韋銘</span><span>更新於 2026.12.16</span></div>
+  </header>
+  <div class="article-layout">
+    <article class="prose" aria-label="筆記正文">
+      <details class="mobile-toc"><summary>這篇會談什麼</summary><ol><li><a href="#context">先說這次怎麼接</a></li><li><a href="#auth">401：先檢查授權格式</a></li><li><a href="#install">建好，不等於加入</a></li><li><a href="#permissions">看得到，不等於會處理</a></li><li><a href="#offline">離線，不等於不能回覆</a></li><li><a href="#mentions">標記與多人協作</a></li><li><a href="#checklist">下次的檢查順序</a></li></ol></details>
+      <div class="callout"><b>先記住這一句</b><p>Discord 裡的「在線狀態」，和後端「有沒有執行工作」，不是同一件事。</p></div>
+      <h2 id="context">先說這次怎麼接</h2>
+      <p>這次把 Muse 接到 Discord，是建立自己的 Bot 身分，再由 Muse 端的流程定時讀取指定頻道、判斷是否有人叫它，然後回覆。不是只在開發者後台取名 Muse，就會自動接上 AI。</p>
+      <p>原始實作紀錄採每兩分鐘檢查一次的 REST 輪詢。這篇整理的是該次環境遇到的問題，不是 Muse 所有版本或所有串接方式的固定限制。</p>
+      <h2 id="auth">01 / 一直 401，先檢查授權格式</h2>
+      <p>最久的一個坑，是直接測試 Bot 憑證能用，經過安全儲存與連接器卻回傳 401。這時一直換 Token，不一定能解決問題。</p>
+      <p>Discord 的 HTTP API 使用這種授權標頭：</p>
+      <pre><code>Authorization: Bot YOUR_BOT_TOKEN</code></pre>
+      <p>這次的連接器把儲存內容直接當成完整授權值，但只存了純 Token，少了 <code>Bot </code> 前綴。補上之後，才送出正確格式。可對照 <a href="https://docs.discord.com/developers/reference#authentication" target="_blank" rel="noopener noreferrer">Discord 官方授權說明</a>。</p>
+      <div class="callout"><b>不要把這次解法當成通則</b><p>有些 SDK 或連接器會自己補上 <code>Bot </code>，那裡就應填純 Token。要確認的是「最後送出的標頭」，不是每個秘密儲存欄位都一律加前綴。</p></div>
+      <p>排查時只記錄 HTTP 狀態和有無前綴，不要把完整 Token 或授權標頭印進日誌。</p>
+      <h2 id="install">02 / 建好 Bot，不等於已加入伺服器</h2>
+      <p>在 Developer Portal 建立 Application，只是先有一個應用程式身分。接著仍要透過公會安裝（Guild Install）授權，把 Bot 加進目標伺服器。官方的 <a href="https://docs.discord.com/developers/quick-start/getting-started" target="_blank" rel="noopener noreferrer">入門流程</a> 將安裝與執行程式分成不同步驟。</p>
+      <p>這次文字讀寫的基本權限是「查看頻道、傳送訊息、讀取訊息歷史」。不用為了測試方便，就直接給管理員權限。若要在討論串回覆，還要另確認討論串的存取與發訊權限。</p>
+      <h2 id="permissions">03 / 私人頻道要過兩道關</h2>
+      <p>Bot 加入伺服器後，並不代表所有私人頻道都看得到；Discord 的角色與頻道覆寫權限仍會影響它。</p>
+      <ul><li><strong>Discord 端：</strong>Bot 能不能查看該頻道、讀取歷史、傳送訊息？</li><li><strong>處理流程端：</strong>這個頻道有沒有列進允許處理的清單？</li></ul>
+      <p>這次兩邊都設定，流程才會處理。後來再讓管理者用指令開關頻道，減少每次重新設定的工作。管理者的判定應用固定使用者 ID，不靠可任意變更的暱稱。</p>
+      <p>因此，不能只看「已把 Bot 加進頻道」，就認定收訊、處理、回覆全部完成。頻道設定可參考 <a href="https://support.discord.com/hc/en-us/articles/10543994968087-Channel-Permissions-Settings-101" target="_blank" rel="noopener noreferrer">官方權限說明</a>。</p>
+      <h2 id="offline">04 / 顯示離線，也可能正常工作</h2>
+      <p>即時 Gateway 連線與 REST 輪詢，是不同的運作方式。只透過 HTTP 定時讀寫訊息的流程，不必維持 Gateway 在線狀態。<a href="https://docs.discord.com/developers/events/gateway" target="_blank" rel="noopener noreferrer">Discord 官方文件</a> 也區分 HTTP 操作與 Gateway 連線。</p>
+      <p>這次採兩分鐘輪詢，所以「Bot 顯示離線」本身不是故障證據。回覆等待時間除了輪詢間隔，還包含排程、API 與 AI 處理時間；不能把兩分鐘間隔當成兩分鐘內一定回覆的保證。</p>
+      <div class="callout"><b>架構取捨，不是平台定律</b><p>「安全儲存不能用於即時連線」不是普遍成立的結論。是否能用 Gateway，要看執行環境、連接器能力及憑證取用方式；這次只確認紀錄描述的是輪詢方案。</p></div>
+      <h2 id="mentions">05 / 身分組標記，也能是觸發條件</h2>
+      <p>直接標記 Bot 帳號，和標記它的身分組，是不同的訊息資料。流程若刻意檢查指定身分組是否被提及，就可以用身分組標記作為觸發條件；不是標記身分組就一定無效，也不是所有 Bot 都自動支援。</p>
+      <p>訊息內容的讀取另受 Message Content Intent 影響，REST 也不例外；需要時應在後台啟用並符合 Discord 要求，不能假設角色標記等同直接提及 Bot 的內容存取例外。可查 <a href="https://docs.discord.com/developers/events/gateway#message-content-intent" target="_blank" rel="noopener noreferrer">官方說明</a>。</p>
+      <p>同個伺服器若有多個 AI Bot，這次選擇只處理真人的指定標記，忽略其他 Bot 訊息，避免彼此不斷觸發。輪詢流程還應保留已處理訊息的位置與回覆紀錄，處理分頁與重試，並遵守 <a href="https://docs.discord.com/developers/topics/rate-limits" target="_blank" rel="noopener noreferrer">API 速率限制</a>。這些是後續檢查項目，不代表原始紀錄已逐一驗證。</p>
+      <h2 id="checklist">下次照這個順序檢查</h2>
+      <ol><li><strong>身分：</strong>確認是正確的 Application 與 Bot，不只是名稱相同。</li><li><strong>憑證：</strong>保存在秘密儲存；確認連接器要純 Token 還是完整授權值。</li><li><strong>安裝：</strong>確認 Bot 已加入正確伺服器，而不是只有安裝到個人帳號。</li><li><strong>權限：</strong>核對目標頻道與所需訊息內容的存取權。</li><li><strong>流程：</strong>確認處理端已啟用、頻道在清單內、觸發條件符合。</li><li><strong>實測：</strong>由真人在目標頻道發一則符合條件的訊息，確認收到一次正確回覆。</li><li><strong>留紀錄：</strong>記下時間、狀態與限制；公開版移除憑證、私人頻道和帳號識別碼。</li></ol>
+      <div class="callout caution"><b>若 Token 曾貼進對話</b><p>立即在 Developer Portal 重設，讓舊值失效，再更新秘密儲存與受影響的執行端。只刪對話或修改筆記，不會讓舊 Token 失效；新值也不要再貼回對話或公開倉庫。</p></div>
+      <div class="takeaway"><h2>這次真正留下的經驗</h2><p>不要用單一表象替整個系統下結論。401 不一定是憑證失效，加入伺服器不等於流程啟用，離線也不等於不能回覆。</p><p><strong>把每一層分開查，再用真實的一次往返確認結果。</strong></p></div>
+      <p class="source-note">本文由韋銘提供的 Muse 串接紀錄整理，經 Muse 協助記錄，公開版再做技術校正與去識別。部署描述來自該次實作紀錄；編輯核對了官方規則，但未重新驗收 Muse 執行端。介面與平台能力可能變動，請以當下官方文件為準。</p>
+      <div class="article-bottom"><a href="../">← 所有實作筆記</a><a href="../../">韋銘個人網站 ↗</a></div>
+    </article>
+    <aside class="toc" aria-label="文章目錄"><h2>ON THIS PAGE</h2><ol><li><a href="#context">先說這次怎麼接</a></li><li><a href="#auth">01 / 授權格式</a></li><li><a href="#install">02 / 加入伺服器</a></li><li><a href="#permissions">03 / 頻道的兩道關</a></li><li><a href="#offline">04 / 離線與輪詢</a></li><li><a href="#mentions">05 / 標記與協作</a></li><li><a href="#checklist">下次的檢查順序</a></li></ol></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 韋銘 / 實作筆記</span><a href="../">回到筆記列表 ↗</a></div></footer>
+</body>
+</html>
