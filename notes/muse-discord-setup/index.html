@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Muse 接上 Discord：從 401 到離線仍能回覆｜韋銘實作筆記</title>
-  <meta name="description" content="Muse 串接 Discord 的踩坑整理：Bot 授權格式、加入伺服器、私人頻道權限、身分組觸發，以及 REST 輪詢與離線狀態的差別。">
+  <meta name="description" content="Muse 串接 Discord 的 9 步設定與踩坑整理：從建立 Bot、邀請伺服器、安全授權，到 Muse 頻道清單、定時檢查與真人驗收。">
   <meta name="theme-color" content="#142b24">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Muse 接上 Discord：從 401 到離線仍能回覆">
@@ -29,11 +29,54 @@
   </header>
   <div class="article-layout">
     <article class="prose" aria-label="筆記正文">
-      <details class="mobile-toc"><summary>這篇會談什麼</summary><ol><li><a href="#context">先說這次怎麼接</a></li><li><a href="#auth">401：先檢查授權格式</a></li><li><a href="#install">建好，不等於加入</a></li><li><a href="#permissions">看得到，不等於會處理</a></li><li><a href="#offline">離線，不等於不能回覆</a></li><li><a href="#mentions">標記與多人協作</a></li><li><a href="#checklist">下次的檢查順序</a></li></ol></details>
+      <details class="mobile-toc"><summary>這篇會談什麼</summary><ol><li><a href="#context">先說這次怎麼接</a></li><li><a href="#setup">從零串接：9 步設定</a></li><li><a href="#auth">401：先檢查授權格式</a></li><li><a href="#install">建好，不等於加入</a></li><li><a href="#permissions">看得到，不等於會處理</a></li><li><a href="#offline">離線，不等於不能回覆</a></li><li><a href="#mentions">標記與多人協作</a></li><li><a href="#checklist">下次的檢查順序</a></li></ol></details>
       <div class="callout"><b>先記住這一句</b><p>Discord 裡的「在線狀態」，和後端「有沒有執行工作」，不是同一件事。</p></div>
       <h2 id="context">先說這次怎麼接</h2>
       <p>這次把 Muse 接到 Discord，是建立自己的 Bot 身分，再由 Muse 端的流程定時讀取指定頻道、判斷是否有人叫它，然後回覆。不是只在開發者後台取名 Muse，就會自動接上 AI。</p>
       <p>原始實作紀錄採每兩分鐘檢查一次的 REST 輪詢。這篇整理的是該次環境遇到的問題，不是 Muse 所有版本或所有串接方式的固定限制。</p>
+      <h2 id="setup">從零串接：照順序做這 9 步</h2>
+      <p>下面把設定順序補完整：先建立 Discord 身分，再設定 Muse 的執行流程，最後用真人訊息驗收。這是本次「REST 定時檢查頻道」方案；Muse 的連接器、秘密儲存及排程入口名稱依版本而異，不能只設定 Discord 就期待 AI 自動回覆。</p>
+      <div class="callout"><b>開始前準備</b><p>一個有「管理伺服器」權限的 Discord 帳號、一個測試文字頻道，以及能安全保存憑證、呼叫 Discord HTTP API、執行定時工作的 Muse 環境。若 Muse 未提供其中某項能力，要先接上支援它的執行端，再進行後續步驟。</p></div>
+      <h3 id="setup-step-1">步驟 1｜建立 Application，記下身分</h3>
+      <p>開啟 <a href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer">Discord Developer Portal</a> →「New Application／建立應用程式」→ 輸入名稱（例如 Muse）。在「General Information／一般資訊」複製 Application ID，之後產生邀請連結會用到。</p>
+      <p><strong>完成判斷：</strong>後台選到的是自己的應用程式，名稱及 Application ID 一致；不是只在 Discord 改了暱稱。</p>
+      <h3 id="setup-step-2">步驟 2｜取得 Bot Token，設定訊息內容存取</h3>
+      <p>左側進「Bot／機器人」，依介面建立 Bot 或選「Reset Token」取得憑證。新 Bot 首次設定才重設；已有正式服務時，重設會讓舊憑證失效，需同步更新所有使用端。Token 直接保存到秘密儲存，不貼聊天、不存公開筆記。</p>
+      <p>本方案要讀取一般頻道文字及身分組標記訊息，在 Bot 頁的「Privileged Gateway Intents」啟用「Message Content Intent」，並儲存變更；若應用程式規模需要審核，仍須完成 Discord 的核准要求。這也影響 REST 取得的訊息內容，不只即時連線。</p>
+      <p><strong>完成判斷：</strong>安全儲存已有憑證、內容存取已設定；日誌只記錄狀態，不輸出秘密。</p>
+      <h3 id="setup-step-3">步驟 3｜啟用公會安裝，把 Bot 邀進伺服器</h3>
+      <p>進「Installation／安裝」，確認支援「Guild Install／公會安裝」。公會預設範圍選 <code>bot</code>；若會提供斜線指令，再加 <code>applications.commands</code>。只做此例的文字讀寫，先給「View Channels／查看頻道」「Send Messages／傳送訊息」「Read Message History／讀取訊息歷史」。</p>
+      <p>複製安裝連結，在瀏覽器開啟，選擇「加入伺服器」及正確伺服器，完成授權；只有個人安裝不等於 Bot 已入群。也可在 OAuth2 URL Generator 依同樣範圍與權限產生邀請連結。</p>
+      <p><strong>完成判斷：</strong>伺服器成員中能找到 Bot 帳號，而不只是看到同名身分組。它此時顯示離線，仍可繼續設定。</p>
+      <h3 id="setup-step-4">步驟 4｜給測試頻道權限</h3>
+      <p>在 Discord 的目標文字頻道 →「編輯頻道」→「權限」，加入 Bot 或其專屬角色，確認可查看頻道、發訊息及讀歷史。私人頻道要另確認；也要留意分類繼承與頻道覆寫。先用一般文字頻道測通，討論串另核對加入與發訊權限。</p>
+      <p>開啟 Discord「使用者設定 → 進階 → 開發者模式」，從選單複製目標伺服器、頻道，以及管理者的使用者 ID。若選擇身分組觸發，也記下正確的角色 ID；不要用暱稱代替識別。</p>
+      <p><strong>完成判斷：</strong>拿到正確頻道 ID，且 Bot 的有效權限允許讀寫；這一步只證明「看得到」，不代表 Muse 已開始處理。</p>
+      <h3 id="setup-step-5">步驟 5｜在 Muse 配好安全授權</h3>
+      <p>把 Token 接到 Muse 的安全儲存／HTTP 連接器。若欄位直接成為 <code>Authorization</code> 值，填 <code>Bot YOUR_BOT_TOKEN</code>；若欄位明寫「Bot Token」且工具會自動加前綴，就填純 Token。不要加成兩個 <code>Bot</code>。</p>
+      <p>先由連接器執行唯讀的 <code>GET https://discord.com/api/v10/users/@me</code>，核對 HTTP 200、回傳的 Bot 身分正確。再讀取目標頻道最新訊息，核對有權限且能取得測試文字。不把完整授權標頭或頻道訊息貼到公開日誌。</p>
+      <p><strong>完成判斷：</strong>經過安全儲存的真正連接器測通，不是只有繞開連接器的手動測試成功。401 先查授權；403 查權限；404 再核對識別與存取範圍。</p>
+      <h3 id="setup-step-6">步驟 6｜讓 Muse 處理指定頻道與觸發條件</h3>
+      <p>在 Muse 的工作流程或支援的執行端設定頻道允許清單、管理者 ID、真人觸發條件。可將下面文字當需求交給 Muse；它不是可直接匯入的程式，設定後仍要核對實際保存的流程。</p>
+      <pre><code>只處理指定伺服器與允許清單中的頻道。
+只回覆真人直接提及本 Bot 的訊息；
+若要支援指定身分組，另外檢查該角色的 mention_roles。
+忽略其他 Bot、Webhook，以及不符合條件的訊息。
+只允許指定管理者開關頻道，不靠顯示名稱判斷。
+保留處理進度與回覆紀錄，重啟後不重播歷史訊息。
+每次 API 失敗記錄狀態，遇到 429 依指示退避，不立即連續重試。</code></pre>
+      <p><strong>完成判斷：</strong>頻道已加入「實際處理」清單，並且流程有能力讀訊息、呼叫 AI、再發回正確頻道。只把這段文字放進對話，不能當成流程已啟用。</p>
+      <h3 id="setup-step-7">步驟 7｜啟用兩分鐘檢查，設定起始位置</h3>
+      <p>本次案例選擇每兩分鐘執行一次：讀取上次位置之後的新訊息 → 篩選真人與指定標記 → 交給 AI → 回覆原頻道 → 保存處理結果。首次啟用先以當前最新訊息建立起點，不把舊聊天整批回覆。</p>
+      <p>執行端應處理分頁、重疊執行與持久紀錄。若發訊逾時、無法確認是否送達，先對帳，不直接重送。Discord 沒有替這套自訂流程保證「剛好一次」，兩分鐘排程也不是兩分鐘回覆保證。</p>
+      <p><strong>完成判斷：</strong>排程已啟用，有自然執行的成功紀錄與保存的進度；不是只有手動按一次執行。</p>
+      <h3 id="setup-step-8">步驟 8｜設定管理者開關頻道</h3>
+      <p>這次案例自訂了兩句指令：<code>@Muse 在這個頻道回覆</code> 與 <code>@Muse 停止在這個頻道回覆</code>。它們不是 Discord 或 Muse 一律內建的功能；要先在步驟 6 的流程實作，再由指定管理者使用，並保存允許清單。</p>
+      <p>尚未開啟的頻道，必須已有可接收管理指令的途徑，例如把候選頻道列入受限的「管理指令檢查清單」，或從固定管理頻道設定目標；否則流程根本不讀該頻道，指令也不會生效。不要為了開關功能就掃描全伺服器。</p>
+      <p><strong>完成判斷：</strong>管理者可以開啟／關閉；其他人的同句指令無效。停止後不再自動回覆一般提問，重新啟用不補發舊訊息。</p>
+      <h3 id="setup-step-9">步驟 9｜真人走一次完整驗收</h3>
+      <ol><li>在允許頻道，由真人選取真正的 Bot 提及並發一則簡短問題，確認回在原頻道。</li><li>若使用身分組觸發，另外測一次角色提及；不要把它和 Bot 帳號提及當成同一項測試。</li><li>再觀察下一輪檢查，確認同一則沒有重複回覆；沒有標記的訊息及其他 Bot 訊息不觸發。</li><li>私人頻道另做一次；開關功能也各測一次，確認管理者與非管理者行為不同。</li><li>記錄時間、訊息識別與結果，秘密不入紀錄。若會重啟執行端，再核對保存的進度是否續接。</li></ol>
+      <p><strong>完成判斷：</strong>設定存在、自然排程有跑、真人收到正確回覆三者分開確認。以下踩坑提供各階段的排查依據，不代表本文已替讀者建好或重新測過 Muse 服務。</p>
       <h2 id="auth">01 / 一直 401，先檢查授權格式</h2>
       <p>最久的一個坑，是直接測試 Bot 憑證能用，經過安全儲存與連接器卻回傳 401。這時一直換 Token，不一定能解決問題。</p>
       <p>Discord 的 HTTP API 使用這種授權標頭：</p>
@@ -64,7 +107,7 @@
       <p class="source-note">本文由韋銘提供的 Muse 串接紀錄整理，經 Muse 協助記錄，公開版再做技術校正與去識別。部署描述來自該次實作紀錄；編輯核對了官方規則，但未重新驗收 Muse 執行端。介面與平台能力可能變動，請以當下官方文件為準。</p>
       <div class="article-bottom"><a href="../">← 所有實作筆記</a><a href="../../">韋銘個人網站 ↗</a></div>
     </article>
-    <aside class="toc" aria-label="文章目錄"><h2>ON THIS PAGE</h2><ol><li><a href="#context">先說這次怎麼接</a></li><li><a href="#auth">01 / 授權格式</a></li><li><a href="#install">02 / 加入伺服器</a></li><li><a href="#permissions">03 / 頻道的兩道關</a></li><li><a href="#offline">04 / 離線與輪詢</a></li><li><a href="#mentions">05 / 標記與協作</a></li><li><a href="#checklist">下次的檢查順序</a></li></ol></aside>
+    <aside class="toc" aria-label="文章目錄"><h2>ON THIS PAGE</h2><ol><li><a href="#context">先說這次怎麼接</a></li><li><a href="#setup">從零串接：9 步設定</a></li><li><a href="#auth">01 / 授權格式</a></li><li><a href="#install">02 / 加入伺服器</a></li><li><a href="#permissions">03 / 頻道的兩道關</a></li><li><a href="#offline">04 / 離線與輪詢</a></li><li><a href="#mentions">05 / 標記與協作</a></li><li><a href="#checklist">下次的檢查順序</a></li></ol></aside>
   </div>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 韋銘 / 實作筆記</span><a href="../">回到筆記列表 ↗</a></div></footer>
