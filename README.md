@@ -32,6 +32,8 @@ n8n 流程原始設定見 [workflows/notion-projects-public.json](workflows/noti
 
 ## 網站架構與筆記維護（架構正本）
 
+- 首頁主線：需求與三類服務 → 本機互動概念示範 → 既有旗艦案例／本人工作方式 → 合作流程／原價方案 → 即時公開專案與筆記。報名、對帳、派工為主軸；信眾關懷仍保留準備上線界線，不作首頁主打。`assets/home.css` 管首頁新版排版，原內嵌樣式維持舊內容相容。
+- 互動示範：`assets/workflow-demos.js`，僅頁面記憶體中的虛構方案／金額與三項任務；不讀寫正式資料、不發 API、不用 localStorage／cookie，重新整理或重設恢復。報名→標記核對只演示狀態，不代表收款；派工由同一訪客切換處理／檢核階段，不模擬正式授權。無 JS 保留流程說明，控制項停用。
 - 首頁：`index.html`，Notion 公開專案仍透過原 API 即時讀取；`assets/public-projects.js` 負責 no-store、8 秒讀取上限與失敗重試。沒有快取／靜態備份清單，載入失敗或空清單不展示舊專案；重新整理後以目前公開勾選為準。
 - 靜態案例：`cases/xuanmen-workflow/index.html`，整理首頁原已公開的旗艦工作方法；不是 Notion 專案清單的匯出或逐筆替代。由 HTML 編輯維護與撤回，Notion 取消勾選只控制即時清單，不會自動刪除原首頁案例、工具介紹或文章。新案例另作公開稿審查，不自動複製 Notion 卡片。
 - 無 JavaScript：即時清單不執行，顯示 noscript 說明並提供靜態案例、系統成果及筆記入口；不承諾無 JS 可讀完整即時清單。
