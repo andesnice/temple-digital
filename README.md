@@ -2,14 +2,14 @@
 
 維護工程師 ‧ 宮廟資訊人員 ‧ 兩寶爸。
 
-唯一同時懂宮廟文化、懂傳統現場、又能低成本動手做自動化的人。以模組化系統服務宮廟——報名、財務報表、內部管理、LINE 通知，而且有人固定顧著。
+結合宮廟文化、傳統現場經驗與自動化實作。以模組化系統服務宮廟——報名、財務報表、內部管理、LINE 通知，而且有人固定顧著。
 
 底層技術：n8n（自架）+ Google Apps Script + Notion + LINE Bot。
 
 ## 內容
 
-- 實際成果數字（跨活動資料源、每日關帳速度、驗證規模）
-- 2026 年 10 月近期專案：收支流水帳、祖先超渡、祭祖公桌、藥師燈、海洋宗教活動與 LINE AI 記帳
+- 跨活動資料集中核對、工作流程與分階段驗證界線
+- 由 Notion 控制的公開專案，以及可直接閱讀的玄門真宗工作流程案例
 - 玄門真宗完整案例與六段工作路徑
 - 每日關帳、各活動財務稽核、報名表產生器、信眾關懷系統
 - 系統架構與文件／測試／驗收流程
@@ -32,7 +32,10 @@ n8n 流程原始設定見 [workflows/notion-projects-public.json](workflows/noti
 
 ## 網站架構與筆記維護（架構正本）
 
-- 首頁：`index.html`，原有 Notion 公開專案清單與 API 保持不變。
+- 首頁：`index.html`，Notion 公開專案仍透過原 API 即時讀取；`assets/public-projects.js` 負責 no-store、8 秒讀取上限與失敗重試。沒有快取／靜態備份清單，載入失敗或空清單不展示舊專案；重新整理後以目前公開勾選為準。
+- 靜態案例：`cases/xuanmen-workflow/index.html`，整理首頁原已公開的旗艦工作方法；不是 Notion 專案清單的匯出或逐筆替代。由 HTML 編輯維護與撤回，Notion 取消勾選只控制即時清單，不會自動刪除原首頁案例、工具介紹或文章。新案例另作公開稿審查，不自動複製 Notion 卡片。
+- 無 JavaScript：即時清單不執行，顯示 noscript 說明並提供靜態案例、系統成果及筆記入口；不承諾無 JS 可讀完整即時清單。
+- 搜尋／分享：四個正式 HTML 路由各有 canonical、Open Graph／Twitter 預覽，共用 `assets/share-card.png`；首頁只標示已公開 Person／WebSite，案例標示 Article。`sitemap.xml` 列出這四個 canonical；新增／撤回靜態頁時一併維護。GitHub Pages 專案子路徑不能代管網域根 robots.txt，因此不在子路徑放無效規則；本案未提交 Search Console，也不承諾收錄或排名。
 - 筆記列表：`notes/index.html`；文章各有 `notes/<slug>/index.html`；共用樣式 `notes/styles.css`，沿用森林綠配色。筆記不依賴 JavaScript 或外部資料庫。
 - 資料流：整理公開稿 → 編輯文章 HTML（唯一公開原稿）→ 更新列表／首頁入口 → 桌機與手機驗證 → 提交 main → 既有 GitHub Pages 發布。沒有自動匯出內部筆記、Notion 或對話的流程。
 - 分類先保留「踩坑紀錄、實作教學、工具心得」；初版只有一篇踩坑，不製造空文章或重複分類頁。文章多了再加搜尋與篩選。
