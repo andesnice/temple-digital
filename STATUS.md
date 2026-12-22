@@ -1,15 +1,19 @@
 # 個人網站 — 目前狀態
 
-## 2026-12-22 把 Notion 概念思考筆記拉進實作筆記區（試點 1 篇，未發佈）
+## 2026-12-22 把 Notion 概念思考筆記拉進實作筆記區（已發佈 3 篇）
 
-- 決策：使用者要把 Notion「個人筆記」裡「概念思考」類型的筆記拉進網站實作筆記區。做法選「靜態·精選改寫」（逐篇讀、篩內部細節、改成對外公開稿），不走勾選自動同步（原文上線會略過隱私篩選關）。
-- 來源：Notion 個人筆記 DB `collection://8ad686c4-...`，筆記類型＝概念思考，共 9 篇。「修行」太私人、不收；其餘多含玄門元件／n8n 細節，要逐篇篩改。
-- 本輪只做 1 篇試點：`搞懂 Claude 的規則／hook／skill 差在哪`（純教學、零客戶細節）→ 改寫成公開稿。
-  - 新檔 `notes/rules-hooks-skills/index.html`（仿 idle-distill 版型：breadcrumb／TOC／callout／takeaway）。
-  - `notes/index.html`：加最新卡片、hero 數量 03→04、底部分類加「04 / 概念思考」。
-  - `sitemap.xml`：補新頁，並補上原本漏掉的 `notes/idle-distill/`。
-- 驗證：本機 http.server 8912，新頁 HTTP 200；桌機 1280／手機 390／列表頁截圖目視檢查，單欄無橫向溢出，版面與現有筆記一致。`git diff --check` 通過。截圖：`screenshots/2026-12-22-rules-hooks-skills-{desktop,mobile}.png`、`2026-12-22-notes-list-desktop.png`。
-- 未做（等使用者點頭）：①發佈（commit／push／GitHub Pages）②其餘 8 篇要收哪幾篇、怎麼篩改。候選（去掉「修行」）：一件事開一個新對話／工具用到本末倒置／元件第一次裝比較慢／閒置自動整理設計／報名系統拆元件／n8n 共用一支 vs 各一支（後幾篇內部細節較多，改寫幅度大）。
+- 決策：使用者要把 Notion「個人筆記」裡「概念思考」類型的筆記拉進網站實作筆記區。做法選「靜態·精選改寫」（逐篇讀、篩內部細節、改成對外公開稿），不走勾選自動同步（原文上線會略過隱私篩選關）。使用者拍板「1.可以發 2.按照你的建議做」。
+- 來源：Notion 個人筆記 DB `collection://8ad686c4-...`，筆記類型＝概念思考，共 9 篇。「修行」太私人、不收。
+- 本輪收 3 篇、已改寫並發佈：
+  - `notes/rules-hooks-skills/index.html` — 規則／hook／skill 差在哪（純教學、零客戶細節）。
+  - `notes/new-chat-per-task/index.html` — 一件事開一個新對話（token 數字只留概況「九千多萬／八百多萬／十幾萬」，玄門活動名改成「一個功能」）。
+  - `notes/tools-means-vs-ends/index.html` — 工具用到本末倒置（459/135/26 條改成「幾百條／二十幾則」，Notion 字樣一般化）。
+  - 三篇皆仿 idle-distill 版型：breadcrumb／TOC／callout／takeaway，tag＝概念思考。
+  - `notes/index.html`：加 3 張最新卡片、hero 數量 03→06、底部分類加「04 / 概念思考」。
+  - `sitemap.xml`：補 3 新頁，並補上原本漏掉的 `notes/idle-distill/`。
+- 發佈：commit `78a521b` → push origin main → Pages 部署 run 51063474746 completed/success。線上 4 頁（列表＋3 新頁）HTTP 200、標題正確、3 連結都在、hero 計數 06。
+- 驗證：本機 http.server 8912 新頁 200；桌機 1280／手機 390／列表頁截圖目視檢查，單欄無橫向溢出，版面與現有筆記一致。`git diff --check` 通過。截圖在 `screenshots/2026-12-22-*.png`。
+- 未做（等使用者點頭）：其餘內部細節較多的候選篇要不要收、怎麼篩改——元件第一次裝比較慢／閒置自動整理設計（與已發佈的 idle-distill 文重複）／報名系統拆元件／n8n 共用一支 vs 各一支。使用者沒要就不自動做。
 
 ## 最新交接｜2026-12-16 操作順序與專案簡述已更新
 
