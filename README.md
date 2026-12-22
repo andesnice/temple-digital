@@ -37,11 +37,12 @@ n8n 流程原始設定見 [workflows/notion-projects-public.json](workflows/noti
 - 首頁：`index.html`，Notion 公開專案仍透過原 API 即時讀取；`assets/public-projects.js` 負責 no-store、8 秒讀取上限與失敗重試。沒有快取／靜態備份清單，載入失敗或空清單不展示舊專案；重新整理後以目前公開勾選為準。
 - 靜態案例：`cases/xuanmen-workflow/index.html`，整理首頁原已公開的旗艦工作方法；不是 Notion 專案清單的匯出或逐筆替代。由 HTML 編輯維護與撤回，Notion 取消勾選只控制即時清單，不會自動刪除原首頁案例、工具介紹或文章。新案例另作公開稿審查，不自動複製 Notion 卡片。
 - 無 JavaScript：即時清單不執行，顯示 noscript 說明並提供靜態案例、系統成果及筆記入口；不承諾無 JS 可讀完整即時清單。
-- 搜尋／分享：四個正式 HTML 路由各有 canonical、Open Graph／Twitter 預覽，共用 `assets/share-card.png`；首頁只標示已公開 Person／WebSite，案例標示 Article。`sitemap.xml` 列出這四個 canonical；新增／撤回靜態頁時一併維護。GitHub Pages 專案子路徑不能代管網域根 robots.txt，因此不在子路徑放無效規則；本案未提交 Search Console，也不承諾收錄或排名。
+- 搜尋／分享：五個正式 HTML 路由各有 canonical、Open Graph／Twitter 預覽，共用 `assets/share-card.png`；首頁只標示已公開 Person／WebSite，案例標示 Article。`sitemap.xml` 列出這五個 canonical；新增／撤回靜態頁時一併維護。GitHub Pages 專案子路徑不能代管網域根 robots.txt，因此不在子路徑放無效規則；本案未提交 Search Console，也不承諾收錄或排名。
 - 筆記列表：`notes/index.html`；文章各有 `notes/<slug>/index.html`；共用樣式 `notes/styles.css`，沿用森林綠配色。筆記不依賴 JavaScript 或外部資料庫。
 - 資料流：整理公開稿 → 編輯文章 HTML（唯一公開原稿）→ 更新列表／首頁入口 → 桌機與手機驗證 → 提交 main → 既有 GitHub Pages 發布。沒有自動匯出內部筆記、Notion 或對話的流程。
-- 分類先保留「踩坑紀錄、實作教學、工具心得」；初版只有一篇踩坑，不製造空文章或重複分類頁。文章多了再加搜尋與篩選。
+- 分類先保留「踩坑紀錄、實作教學、工具心得」；目前包含踩坑筆記與 AI 基礎實作課，不製造空文章或重複分類頁。文章多了再加搜尋與篩選。
 - 新文章複用既有文章骨架；更新標題、描述、canonical、日期、正文與目錄。所有站內網址用相對路徑，支援 GitHub Pages 的 `/temple-digital/` 子路徑。
 - Muse 文章同頁保留「9 步設定」與踩坑排查，操作順序由 `#setup` 進入，每步有完成判斷；案例自訂指令與平台內建能力分開說明，不另造一份重複教學。
 - 公開界線：去除 Token、私人身分／頻道／客戶資料；案例自述、官方規則、編輯建議與實測結果分清楚。公開筆記不是內部 STATUS 或可執行操作規範的替代品。
+- AI 基礎課程：`courses/ai-basics/index.html` 為此公開版唯一教材原稿，`ai-basics-handout.md` 為可下載講義；首頁與筆記列表有入口。六段內容、提示詞與虛構案例另行編寫，僅參考外部公開頁的分段形式，不複製通關碼內容。無服務端、追蹤或資料儲存，進度／任務卡重新整理清除；可離線閱讀，不在頁內呼叫 AI。原附件版保留歷史，不自動雙向同步；後續公開版修改以本 repo 為準。撤回需移除本路由、入口及 sitemap，Notion公開勾選不控制此課程。
 - 部署：沿用 `main` 根目錄的 GitHub Pages 分支發布，不增加工作流、網站依賴、後端或憑證。版本與驗證以 [STATUS.md](STATUS.md) 為準。
