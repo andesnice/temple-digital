@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>idle-distill：讓對話閒置自動把進度寫回去｜韋銘實作筆記</title>
+  <meta name="description" content="我做的 Claude Code／Codex hook：對話閒置五分鐘或關視窗，背景自動整理進度寫回專案檔。額度用光還會換一個 AI 接手，再不行先留機械紀錄、晚點補。這篇講它怎麼運作與我在意的取捨。">
+  <meta name="theme-color" content="#142b24">
+  <link rel="canonical" href="https://andesnice.github.io/temple-digital/notes/idle-distill/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="韋銘｜宮廟數位化">
+  <meta property="og:title" content="idle-distill：讓對話閒置自動把進度寫回去｜韋銘實作筆記">
+  <meta property="og:description" content="我做的 Claude Code／Codex hook：對話閒置或關視窗就自動把進度寫回專案檔，額度用光還會換 AI 接手。這篇談它怎麼運作與我在意的取捨。">
+  <meta property="og:url" content="https://andesnice.github.io/temple-digital/notes/idle-distill/">
+  <meta property="og:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="韋銘｜宮廟數位化維護工程師，報名、對帳與工作管理">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="idle-distill：讓對話閒置自動把進度寫回去｜韋銘實作筆記">
+  <meta name="twitter:description" content="我做的 Claude Code／Codex hook：對話閒置或關視窗就自動把進度寫回專案檔，額度用光還會換 AI 接手。">
+  <meta name="twitter:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<nav class="site-nav" aria-label="主要導覽"><div class="wrap nav-inner">
+  <a class="brand" href="../../" aria-label="韋銘個人網站首頁">韋<span>銘</span></a>
+  <div class="nav-links"><a class="nav-home" href="../../">個人網站</a><a href="../../#recent">近期專案</a><a href="../" aria-current="location">實作筆記</a><a class="nav-contact" href="../../#contact">聊聊需求</a></div>
+</div></nav>
+<main id="main" class="wrap">
+  <header class="article-header">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="../../">首頁</a><span aria-hidden="true">/</span><a href="../">實作筆記</a><span aria-hidden="true">/</span><span>工具心得</span></nav>
+    <div class="meta"><span class="tag">工具心得</span><time datetime="2026-12-22">2026.12.22</time><span>AI · 自動化 · Hook</span></div>
+    <h1>idle-distill：<br>讓對話閒置，<em>自己把進度寫回去</em></h1>
+    <p class="dek">跟 AI 一起做事，最怕做到一半電腦關了、或 AI 額度用光，當天的進度沒人記，隔天得重講一次。這個小工具的想法很單純：與其靠我記得收尾，不如讓「記錄」變成系統的預設動作。</p>
+    <div class="meta"><span>韋銘</span><span>更新於 2026.12.22</span></div>
+  </header>
+  <div class="article-layout">
+    <article class="prose" aria-label="筆記正文">
+      <details class="mobile-toc"><summary>這篇會談什麼</summary><ol><li><a href="#why">為什麼做這個工具</a></li><li><a href="#how">它怎麼運作</a></li><li><a href="#fallback">額度用光、關掉視窗也不漏</a></li><li><a href="#design">做的時候我在意的取捨</a></li><li><a href="#limits">它刻意不做的事</a></li><li><a href="#takeaway">這次真正留下的經驗</a></li></ol></details>
+      <div class="callout"><b>先記住這一句</b><p>「怕忘記、怕斷電」這種事，與其靠自律，不如讓它自動發生。把記錄從「人的紀律」改成「系統的預設」。</p></div>
+      <h2 id="why">為什麼做這個工具</h2>
+      <p>我常常和 AI 一起做專案：討論規格、改程式、測試，一輪一輪往前。問題是真實生活會打斷它——小孩喊你、客戶來電、電腦得關機。等隔天再開一個新對話，AI 不會自然記得昨天做到哪，我得重講一次來龍去脈。更糟的是 AI 額度用光那一刻，當下那段還沒收尾的進度，常常就這樣沒留下任何紀錄。</p>
+      <p>所以我提了一個很單純的需求：<b>只要對話閒置五分鐘，就自動整理這段對話、寫回專案的進度檔或筆記，避免「還沒回話」或「額度用光」就什麼都沒留下。</b>這就是 idle-distill 的起點。它是一個掛在 <a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a> 與 Codex 上的 hook（掛鉤程式，一種「在特定時機自動被叫起來跑」的小程式），平常完全不用我下指令。</p>
+      <h2 id="how">它怎麼運作</h2>
+      <p>它掛在四個時間點：AI 每次回完話開始倒數五分鐘、我一講話就重算；時間到、或我關掉視窗，就去整理「上次整理之後新增的那段對話」。整理結果分兩個去處：</p>
+      <ul>
+        <li><strong>進度</strong>寫到該專案 <code>STATUS.md</code> 最後的「🤖 自動整理紀錄」段，只追加，原本的內容不動。</li>
+        <li><strong>我拍板的決定</strong>寫到 <code>MEMORY.md</code> 的「⏳ 待確認」段——因為還沒經我確認，下一個 AI 不可以直接當規則用。</li>
+      </ul>
+      <p>還有一個貼近真實習慣的設計：只要我講出「收尾、收工、下班、先這樣、明天再、晚安、做完了」這類話，那一則回完<b>不等五分鐘、立刻整理</b>。畢竟人說「先這樣」的時候，通常就是要關電腦了。</p>
+      <div class="callout"><b>為什麼分兩個檔</b><p>「現在做到哪」和「我決定了什麼」是兩種資訊。進度可以直接續接；但未經我確認的決定如果被當成定案，下一輪就會長歪。所以拍板只進「待確認」，等我點頭才升格成規則。</p></div>
+      <h2 id="fallback">額度用光、關掉視窗也不漏</h2>
+      <p>這是我自己最在意、也花最多心思的一段。整理這件事本身也要叫 AI，但如果連主力 AI（Claude）都因為額度用光叫不動了呢？我做了三層退路，像救生網一樣一層接一層：</p>
+      <ol>
+        <li><strong>換一個 AI 接手：</strong>Claude 叫不動，就改叫 Codex 用唯讀沙箱整理，只要它回得出結果就行。</li>
+        <li><strong>先留機械紀錄：</strong>兩個都失敗，當下不花任何額度，直接從對話紀錄抄下「我交代了什麼（原話節錄）、動到哪些檔、跑過哪些指令」，依改過的檔往上找最近的 <code>STATUS.md</code> 寫進去。</li>
+        <li><strong>背景自動補正式版：</strong>之後每 30 分鐘在背景默默重試，最多六小時（涵蓋額度恢復的時間）。等 AI 整理的正式版補上了，同一段的機械紀錄會自動被換掉，進度檔只留一份乾淨的交接內容。</li>
+      </ol>
+      <p>還有一個小細節讓它更耐操：倒數是用獨立的背景程序跑的，所以<b>我把 Claude 關掉之後，它照樣會在時間到的時候整理。</b>關視窗不是中斷，是另一個觸發點。</p>
+      <h2 id="design">做的時候我在意的取捨</h2>
+      <p>工具小，但有幾個決定我覺得值得記下來，之後做別的自動化也用得上：</p>
+      <h3>正本只有一份，絕不複製</h3>
+      <p>hook 直接指到工具資料夾裡的那個腳本，不另外複製到別處。複製最省事，但一旦有兩份，改了其中一份另一份就過期，之後我自己都分不清哪個才算數。寧可多指一層路徑，也不要兩份不同步的檔。</p>
+      <h3>讓 AI 出主意，但不讓它直接動手寫檔</h3>
+      <p>整理時 AI 只負責回一段 JSON（結構化資料），實際寫檔由我的腳本做，而且<b>寫入路徑一定要在我允許的專案資料夾底下</b>。這樣就算 AI 回了一個奇怪的路徑，也寫不到該寫的範圍以外。把「判斷」和「動手」分開，是我做任何自動化都會守的底線。</p>
+      <h3>防止它自己叫自己</h3>
+      <p>整理時叫出去的那個 AI，自己也掛著同一套 hook，一不小心就會無限繞圈。做法是：被叫出去的子程序帶一個記號，它的 hook 看到這個記號就直接結束，不再往下整理。</p>
+      <div class="callout caution"><b>一個踩到的坑</b><p>我原本想用最精簡的無頭模式跑整理，結果它只認 API 金鑰、不吃訂閱登入，一直失敗。後來改用「空的工具設定＋只給讀取權限」的方式啟動才順。精簡不等於能用，要看它實際怎麼驗證身分。</p></div>
+      <h2 id="limits">它刻意不做的事</h2>
+      <ul>
+        <li><strong>只是聊天、只是查看、沒有任何動作的對話，不整理、也不叫 AI</strong>——不浪費額度在沒進度的對話上。</li>
+        <li><strong>不自己亂建進度檔。</strong>對不到專案、或那個資料夾還沒有 <code>STATUS.md</code>，它不會自作主張建一個，而是記下來、下次開工時問我一句要不要建。</li>
+        <li><strong>未經我確認的決定，永遠只待在「待確認」。</strong>自動整理是幫我留痕跡，不是幫我拍板。</li>
+      </ul>
+      <p>這些界線不是功能不足，是故意的。自動化最怕的不是少做，而是自作主張做了我沒要它做的事。</p>
+      <div class="takeaway"><h2>這次真正留下的經驗</h2><p>會斷、會忘、會累，是人的常態，不是要去對抗的缺點。好的工具不是逼人更自律，而是把「容易漏掉的那一步」接起來，讓它在你沒注意的時候自己發生。</p><p><strong>我做維護，賣的從來不只是「做好」，而是「沒人顧的時候也不會斷」——這個小工具，就是我把這句話先用在自己身上。</strong></p></div>
+      <p class="source-note">本文整理自我自己做的 Claude Code／Codex hook「idle-distill」的設計與實測紀錄，工具已開源：<a href="https://github.com/andesnice/idle-distill" target="_blank" rel="noopener noreferrer">github.com/andesnice/idle-distill</a>（公開版為去識別快照）。描述以本機實作為準，AI 工具與介面可能隨版本變動，實際行為請以當下環境為準。</p>
+      <div class="article-bottom"><a href="../">← 所有實作筆記</a><a href="../../">韋銘個人網站 ↗</a></div>
+    </article>
+    <aside class="toc" aria-label="文章目錄"><h2>ON THIS PAGE</h2><ol><li><a href="#why">為什麼做這個工具</a></li><li><a href="#how">它怎麼運作</a></li><li><a href="#fallback">額度用光也不漏</a></li><li><a href="#design">我在意的取捨</a></li><li><a href="#limits">刻意不做的事</a></li><li><a href="#takeaway">真正留下的經驗</a></li></ol></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 韋銘 / 實作筆記</span><a href="../">回到筆記列表 ↗</a></div></footer>
+</body>
+</html>
