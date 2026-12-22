@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>規則、hook、skill 到底差在哪：別用「會不會重複」分｜韋銘實作筆記</title>
+  <meta name="description" content="我一直以為「打關鍵字就啟動」「會重複做」的就是 skill，結果弄混了。分辨 AI 自動化的三種機制，關鍵不是會不會重複，而是觸發之後——是機器自動跑程式，還是載入一包指示給 AI 看。">
+  <meta name="theme-color" content="#142b24">
+  <link rel="canonical" href="https://andesnice.github.io/temple-digital/notes/rules-hooks-skills/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="韋銘｜宮廟數位化">
+  <meta property="og:title" content="規則、hook、skill 到底差在哪：別用「會不會重複」分｜韋銘實作筆記">
+  <meta property="og:description" content="分辨 AI 自動化的三種機制，關鍵不是會不會重複，而是觸發之後——是機器自動跑程式，還是載入一包指示給 AI 看。">
+  <meta property="og:url" content="https://andesnice.github.io/temple-digital/notes/rules-hooks-skills/">
+  <meta property="og:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="韋銘｜宮廟數位化維護工程師，報名、對帳與工作管理">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="規則、hook、skill 到底差在哪：別用「會不會重複」分｜韋銘實作筆記">
+  <meta name="twitter:description" content="分辨 AI 自動化的三種機制，關鍵不是會不會重複，而是觸發之後誰執行。">
+  <meta name="twitter:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<nav class="site-nav" aria-label="主要導覽"><div class="wrap nav-inner">
+  <a class="brand" href="../../" aria-label="韋銘個人網站首頁">韋<span>銘</span></a>
+  <div class="nav-links"><a class="nav-home" href="../../">個人網站</a><a href="../../#recent">近期專案</a><a href="../" aria-current="location">實作筆記</a><a class="nav-contact" href="../../#contact">聊聊需求</a></div>
+</div></nav>
+<main id="main" class="wrap">
+  <header class="article-header">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="../../">首頁</a><span aria-hidden="true">/</span><a href="../">實作筆記</a><span aria-hidden="true">/</span><span>概念思考</span></nav>
+    <div class="meta"><span class="tag">概念思考</span><time datetime="2026-12-22">2026.12.22</time><span>AI · 自動化 · 觀念</span></div>
+    <h1>規則、hook、skill 到底差在哪：<br><em>別再用「會不會重複」來分</em></h1>
+    <p class="dek">我一直以為「打關鍵字就啟動」「會重複做的」就是 skill，結果三種東西全弄混了。後來想通：分辨的關鍵不是「會不會重複」，而是觸發之後——是機器自動跑程式，還是載入一包指示給 AI 看。</p>
+    <div class="meta"><span>韋銘</span><span>更新於 2026.12.22</span></div>
+  </header>
+  <div class="article-layout">
+    <article class="prose" aria-label="筆記正文">
+      <details class="mobile-toc"><summary>這篇會談什麼</summary><ol><li><a href="#confuse">我是怎麼搞混的</a></li><li><a href="#three">三種機制：誰啟動、誰執行</a></li><li><a href="#mine">對應到我做的兩件事</a></li><li><a href="#nest">skill 裡面可以包 hook</a></li><li><a href="#takeaway">下次怎麼判斷</a></li></ol></details>
+      <div class="callout"><b>先記住這一句</b><p>判斷一件事該做成什麼，別問「會不會重複」，改問「誰啟動、觸發之後誰執行」——答案自然就分出來了。</p></div>
+      <h2 id="confuse">我是怎麼搞混的</h2>
+      <p>我在弄兩個小東西：一個是讓對話閒置就自動把進度寫回紀錄檔的工具，另一個是「一件事做完、就提醒我開新對話，還順便給我下一句該貼什麼」的規則。弄到一半我發現，自己根本分不清這些該算哪一種。</p>
+      <p>我當時的直覺是：這兩個都會重複做，應該都能做成 skill；而且我只要說一聲「收工」也會自動整理，那應該也是 skill 吧？換句話說，我腦袋裡的標準只有兩條——<b>「會不會重複做」</b>和<b>「是不是打關鍵字就跑」</b>。只要符合其中一條，我就把它歸成 skill。</p>
+      <p>結果這兩條標準都錯了。</p>
+      <h2 id="three">三種機制：誰啟動、誰執行</h2>
+      <p>釐清之後才知道，這類 AI 自動化其實有三種機制，不是只有 skill 一種。真正分辨它們的，是<b>「觸發之後，是機器自己跑程式，還是載入一段指示給 AI 看」</b>：</p>
+      <ul>
+        <li><strong>skill（技能）</strong>：被叫才來。打某個關鍵字、或講到某一類任務時才載入，載入的是「一包步驟說明」，給 AI 照著做。重點是——它要被叫到才會出現。</li>
+        <li><strong>hook（掛鉤程式）</strong>：機器在固定事件自動跑程式，例如「關掉視窗」「閒置五分鐘」「每次呼叫工具時」。它跑的是真的程式，連人不在都會跑，不需要誰去叫它。</li>
+        <li><strong>常駐規則</strong>：每次對話一開始就自動載入的一份說明，AI 每一輪都會主動照著做。它不是程式，是「每次都提醒 AI 記得」的那種規矩。</li>
+      </ul>
+      <div class="callout"><b>關鍵差別</b><p>skill 和常駐規則，交出去的都是「給 AI 看的指示」，由 AI 來執行；hook 交出去的是「機器要跑的程式」，由機器執行、連 AI 都不一定在場。先分清是「給人看的話」還是「機器跑的程式」，三種就不會再混。</p></div>
+      <h2 id="mine">對應到我做的兩件事</h2>
+      <p>把標準換成「誰啟動、誰執行」，我那兩件事馬上各就各位：</p>
+      <ul>
+        <li><strong>閒置自動整理進度</strong>→ 是 <b>hook</b>。它會重複、會自動，但它不是 skill，因為是機器在固定事件自己跑，不用誰叫。</li>
+        <li><strong>做完提醒我開新對話</strong>→ 是 <b>常駐規則</b>。沒有程式在跑，是 AI 每次收尾時主動照做。</li>
+      </ul>
+      <p>那「說一聲收工就整理」呢？它<b>不是</b>另一個 skill，而是同一個 hook 的其中一種觸發方式——閒置到時間、關掉視窗、講出「收工」，三個都是同一支 hook 的開關而已。我原本把它當成第三個 skill，其實從頭到尾只有一個 hook。</p>
+      <h2 id="nest">skill 裡面可以包 hook</h2>
+      <p>還有一層關係以前我沒想到：<b>skill 裡面可以包 hook。</b>我那個自動整理工具，本體其實是一個「負責把 hook 裝起來」的 skill——我叫它、它幫我把 hook 安裝好；裝好之後，hook 就獨立自己跑了，跟那個 skill 之後有沒有被載入完全無關。</p>
+      <p>所以「一個東西只能是其中一種」是錯的理解。比較準的說法是：skill 可以當成「安裝器」，把真正會自己跑的 hook 佈建起來，兩者各司其職。</p>
+      <div class="takeaway"><h2>下次怎麼判斷</h2><p>要決定一件事該做成什麼，不要用「會不會重複」或「是不是關鍵字」來分，改問「誰啟動、觸發之後誰執行」：</p><p><strong>要機器在固定事件自動跑、連我不在都要跑 → hook；要 AI 每次都主動想起來做 → 常駐規則；要在某類任務出現、而且被叫到時才載入一包步驟 → skill（而且 skill 還能順便幫你把 hook 裝起來）。</strong></p></div>
+      <p class="source-note">本文整理自我自己動手設定 AI 工作流程時的一段思考，例子是我做的開源 hook「<a href="../idle-distill/">idle-distill</a>」。描述以我當下使用的工具為準，AI 工具的名詞與行為可能隨版本或平台不同，實際請以你自己環境的文件為準。</p>
+      <div class="article-bottom"><a href="../">← 所有實作筆記</a><a href="../../">韋銘個人網站 ↗</a></div>
+    </article>
+    <aside class="toc" aria-label="文章目錄"><h2>ON THIS PAGE</h2><ol><li><a href="#confuse">我是怎麼搞混的</a></li><li><a href="#three">三種機制</a></li><li><a href="#mine">對應到我的兩件事</a></li><li><a href="#nest">skill 可以包 hook</a></li><li><a href="#takeaway">下次怎麼判斷</a></li></ol></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 韋銘 / 實作筆記</span><a href="../">回到筆記列表 ↗</a></div></footer>
+</body>
+</html>

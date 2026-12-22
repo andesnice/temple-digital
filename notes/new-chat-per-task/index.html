@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跟 AI 的對話越拉越長越燒錢：一件事開一個新對話｜韋銘實作筆記</title>
+  <meta name="description" content="同一個對話從早開到晚，token 大多花在「重讀」前面的對話，不是新做的事。這篇講我怎麼發現、以及把「一件事一個對話」定成固定習慣後省下的成本。">
+  <meta name="theme-color" content="#142b24">
+  <link rel="canonical" href="https://andesnice.github.io/temple-digital/notes/new-chat-per-task/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="韋銘｜宮廟數位化">
+  <meta property="og:title" content="跟 AI 的對話越拉越長越燒錢：一件事開一個新對話｜韋銘實作筆記">
+  <meta property="og:description" content="同一個對話從早開到晚，token 大多花在重讀前面的對話。這篇講我怎麼發現、以及把「一件事一個對話」定成習慣後省下的成本。">
+  <meta property="og:url" content="https://andesnice.github.io/temple-digital/notes/new-chat-per-task/">
+  <meta property="og:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="韋銘｜宮廟數位化維護工程師，報名、對帳與工作管理">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="跟 AI 的對話越拉越長越燒錢：一件事開一個新對話｜韋銘實作筆記">
+  <meta name="twitter:description" content="同一個對話越長，每一步越貴，花掉的大多是重讀，不是新做。">
+  <meta name="twitter:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<nav class="site-nav" aria-label="主要導覽"><div class="wrap nav-inner">
+  <a class="brand" href="../../" aria-label="韋銘個人網站首頁">韋<span>銘</span></a>
+  <div class="nav-links"><a class="nav-home" href="../../">個人網站</a><a href="../../#recent">近期專案</a><a href="../" aria-current="location">實作筆記</a><a class="nav-contact" href="../../#contact">聊聊需求</a></div>
+</div></nav>
+<main id="main" class="wrap">
+  <header class="article-header">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="../../">首頁</a><span aria-hidden="true">/</span><a href="../">實作筆記</a><span aria-hidden="true">/</span><span>概念思考</span></nav>
+    <div class="meta"><span class="tag">概念思考</span><time datetime="2026-12-21">2026.12.21</time><span>AI · 成本 · 工作習慣</span></div>
+    <h1>跟 AI 的對話越拉越長越燒錢：<br><em>一件事，開一個新對話</em></h1>
+    <p class="dek">我曾經同一個對話從早上開到晚上，一直納悶「怎麼才做一件事就花這麼多」。查下去才發現：錢大多不是花在「新做的事」，而是花在每一步都把前面整段對話「重讀」一次。</p>
+    <div class="meta"><span>韋銘</span><span>更新於 2026.12.21</span></div>
+  </header>
+  <div class="article-layout">
+    <article class="prose" aria-label="筆記正文">
+      <details class="mobile-toc"><summary>這篇會談什麼</summary><ol><li><a href="#cost">一整天的帳單長怎樣</a></li><li><a href="#why">多花的是「重讀」，不是「新做」</a></li><li><a href="#rule">我定的規則：一件事一個對話</a></li><li><a href="#takeaway">這次真正留下的經驗</a></li></ol></details>
+      <div class="callout"><b>先記住這一句</b><p>跟 AI 的對話越長，每一步越貴。多花掉的，大多是「重讀前面」的錢，不是「做新事情」的錢。</p></div>
+      <h2 id="cost">一整天的帳單長怎樣</h2>
+      <p>有一天我做一個功能，從早上六點一路做到晚上六點，全程都在同一個對話裡。中途我忍不住問 AI：「為什麼會花這麼多？才一件事而已。」把數字拉出來看，我自己也嚇一跳：</p>
+      <ul>
+        <li>整天合計用掉的量，有九千多萬；但<b>真正是「新內容」的只有八百多萬</b>。</li>
+        <li>主要的對話每往前一步，平均就要把前面累積的內容<b>重讀一次</b>（十幾萬的量）。</li>
+        <li>對話太長，中途被系統自動壓縮了五十幾次。</li>
+      </ul>
+      <p>換句話說，九成以上的花費，不是花在「把事情做出來」，而是花在「每講一句話前，先把前面整本重看一遍」。</p>
+      <h2 id="why">多花的是「重讀」，不是「新做」</h2>
+      <p>AI 要接著回話，得先「看過」前面所有對話才知道脈絡。對話越長，它每一步要先看的東西就越多，而這個「看」本身就要花錢。所以一個很反直覺的結論是：<b>同樣一件事，放在一個已經很長的對話裡做，會比在一個乾淨的新對話裡做貴上好幾倍。</b>貴的不是事情本身，是它被迫一次又一次重讀的那堆舊內容。</p>
+      <p>這也解釋了為什麼「開一整天」感覺特別燒：越到後面，前面累積得越厚，每一步都要把那一大疊重看一遍，成本是越滾越大的。</p>
+      <h2 id="rule">我定的規則：一件事一個對話</h2>
+      <p>想通之後，我給自己定了一條很簡單的規矩：<b>一件事做完，就開一個新對話。</b>搭配兩個習慣，接起來一點都不麻煩：</p>
+      <ul>
+        <li><strong>進度寫在檔案裡，不是存在對話裡。</strong>每做完一步就把「做到哪、下一步是什麼」寫進專案的進度檔。新對話只要讀那個檔，馬上接得上，不需要翻舊對話。</li>
+        <li><strong>收尾時先準備好「下一句」。</strong>一件事收完，順手寫一句可以直接貼到新對話的開場白（例如「接續某專案，讀進度檔，做下一步」）。新對話貼上去就接手，不用重講一次來龍去脈。</li>
+      </ul>
+      <p>還有一個判斷時機的小訊號：<b>只要我發現這個對話已經被系統自動壓縮過，就代表它太長了</b>，手上這段做完就換新的，不用等某個神秘的門檻。</p>
+      <div class="callout"><b>為什麼不乾脆都開短對話</b><p>也不是越短越好。真正的原則是「一件事」——同一件事中途一直開新對話，反而要一直重貼脈絡。抓「一件事做完」這個自然的分界點換，最省也最不費神。</p></div>
+      <div class="takeaway"><h2>這次真正留下的經驗</h2><p>跟 AI 合作，貴的常常不是「做事」，是「記憶」——它沒有長期記性，只能靠每次把前面重看一遍來維持脈絡，而那正是帳單越滾越大的地方。</p><p><strong>與其讓對話扛記憶，不如讓檔案扛記憶：進度寫進檔案，一件事換一個乾淨對話。省下來的不只是錢，還有我自己每次都要重講一遍的力氣。</strong></p></div>
+      <p class="source-note">本文整理自我自己使用 AI 編碼工具時的一次成本檢視，數字為當日那個對話的概況、非精確帳單。各家工具的計費與壓縮機制不同，實際請以你使用的工具說明為準。</p>
+      <div class="article-bottom"><a href="../">← 所有實作筆記</a><a href="../../">韋銘個人網站 ↗</a></div>
+    </article>
+    <aside class="toc" aria-label="文章目錄"><h2>ON THIS PAGE</h2><ol><li><a href="#cost">一整天的帳單</a></li><li><a href="#why">重讀，不是新做</a></li><li><a href="#rule">一件事一個對話</a></li><li><a href="#takeaway">真正留下的經驗</a></li></ol></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 韋銘 / 實作筆記</span><a href="../">回到筆記列表 ↗</a></div></footer>
+</body>
+</html>
