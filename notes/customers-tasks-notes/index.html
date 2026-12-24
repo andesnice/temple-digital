@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客戶、待辦、筆記：分開記，再串起來｜韋銘實作筆記</title>
+  <meta name="description" content="用 Notion 把客戶關係、維修待辦和經驗筆記分開，再用雙向關聯接起來。保留原本的提醒，不必為了維修再建一套工單系統。">
+  <meta name="theme-color" content="#142b24">
+  <link rel="canonical" href="https://andesnice.github.io/temple-digital/notes/customers-tasks-notes/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="韋銘｜宮廟數位化">
+  <meta property="og:title" content="客戶、待辦、筆記：分開記，再串起來｜韋銘實作筆記">
+  <meta property="og:description" content="客戶記關係，待辦記工作，筆記留經驗。把三件事分清楚，不用把同一段內容抄三份。">
+  <meta property="og:url" content="https://andesnice.github.io/temple-digital/notes/customers-tasks-notes/">
+  <meta property="og:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="韋銘｜宮廟數位化維護工程師，報名、對帳與工作管理">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="客戶、待辦、筆記：分開記，再串起來｜韋銘實作筆記">
+  <meta name="twitter:description" content="用 Notion 串起客戶關係、維修安排與經驗累積，保留原待辦與提醒，不另外養一套工單。">
+  <meta name="twitter:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<nav class="site-nav" aria-label="主要導覽"><div class="wrap nav-inner">
+  <a class="brand" href="../../" aria-label="韋銘個人網站首頁">韋<span>銘</span></a>
+  <div class="nav-links"><a class="nav-home" href="../../">個人網站</a><a href="../../#recent">近期專案</a><a href="../" aria-current="location">實作筆記</a><a class="nav-contact" href="../../#contact">聊聊需求</a></div>
+</div></nav>
+<main id="main" class="wrap">
+  <header class="article-header">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="../../">首頁</a><span aria-hidden="true">/</span><a href="../">實作筆記</a><span aria-hidden="true">/</span><span>實作教學</span></nav>
+    <div class="meta"><span class="tag">實作教學</span><time datetime="2026-12-24">2026.12.24</time><span>Notion · 客戶管理 · 維修經驗</span></div>
+    <h1>客戶、待辦、筆記：<br><em>分開記，再串起來</em></h1>
+    <p class="dek">我想記住客戶的習慣、安排自己的維修工作，也想把處理過的問題留下來。後來發現，不需要再養一套複雜系統：先分清楚三種紀錄各管什麼，再把它們接起來就好。</p>
+    <div class="meta"><span>韋銘</span><span>更新於 2026.12.24</span></div>
+  </header>
+  <div class="article-layout">
+    <article class="prose" aria-label="筆記正文">
+      <details class="mobile-toc"><summary>這篇會談什麼</summary><ol><li><a href="#roles">三種紀錄，各管一件事</a></li><li><a href="#ownership">客戶歸屬，不等於客戶類型</a></li><li><a href="#tasks">維修沿用原待辦</a></li><li><a href="#links">三者怎麼關聯</a></li><li><a href="#example">一個維修案例</a></li><li><a href="#knowledge">讓經驗留下來</a></li><li><a href="#ai">AI 整理，不必先套模板</a></li><li><a href="#limits">這次做到哪裡</a></li></ol></details>
+      <div class="callout"><b>先記住這一句</b><p>客戶記關係，待辦記工作，筆記留經驗。用關聯找到彼此，不把同一段內容抄三份。</p></div>
+
+      <h2 id="roles">三種紀錄，各管一件事</h2>
+      <ol>
+        <li><strong>客戶管理：這個人是誰？</strong>留下必要聯絡方式、溝通習慣、在意的重點，以及下次要跟進什麼。</li>
+        <li><strong>待辦事項：這次要做什麼？</strong>記日期、地點、要處理的問題和目前狀態；完成後保留結果，不直接刪掉。</li>
+        <li><strong>個人筆記：這次學到了什麼？</strong>整理症狀、檢查過程、判斷、解法和驗證結果，讓下次遇到類似狀況能接著用。</li>
+      </ol>
+      <p>公司已有正式工單系統，就繼續讓它記出勤與工單；我自己的接案，才沿用個人待辦安排。<strong>不是每個地方都要再複製一份紀錄。</strong></p>
+
+      <h2 id="ownership">客戶歸屬，不等於客戶類型</h2>
+      <p>這兩件事很容易混在一起，所以我分開記：</p>
+      <ul><li><strong>業務歸屬：</strong>個人事業，或任職公司。</li><li><strong>客戶類型：</strong>個人、企業，或其他組織。</li></ul>
+      <p>例如，我自己承接一家企業的維護工作，歸屬是「個人事業」，類型仍然是「企業」。需求再另外用維修、安裝、課程或諮詢等類別區分。</p>
+      <p>客戶偏好也盡量寫成具體事實，例如「希望先用訊息確認，再打電話」，而不是「這個人很難聯絡」。客戶親口說的，和我自己的觀察，要分清楚。</p>
+
+      <h2 id="tasks">維修沿用原待辦，不另建一套維修單</h2>
+      <p>對我的個人接案來說，維修單最重要的作用，就是提醒我：今天要去哪裡、做什麼。原本待辦已經有日期、狀態和提醒，沒有必要重新做一次。</p>
+      <p>這次只補上<strong>「關聯客戶」與「工作類型」</strong>，工作類型分維修、安裝、諮詢、回訪。地址、問題描述和處理結果先放在既有描述欄或內文，不急著每件事都加成新欄位。</p>
+      <div class="callout caution"><b>原本有自動化，先保留它依賴的欄位</b><p>像標題、安排時間、完成勾選和狀態，不能只因為新設計看起來順眼就任意改名或換型別。我先核對原本流程用哪些欄位，再做必要的新增，沒有改動原 n8n 流程。</p></div>
+
+      <h2 id="links">三者怎麼關聯</h2>
+      <ul>
+        <li><strong>客戶 ↔ 待辦：</strong>從客戶看歷次工作，從待辦知道服務對象。</li>
+        <li><strong>客戶 ↔ 筆記：</strong>從客戶回顧相關經驗，從筆記找到當時的案件脈絡。</li>
+        <li><strong>待辦 ↔ 筆記：</strong>從工作找到解法，從解法回查當時做了什麼。</li>
+      </ul>
+      <p>我原本的待辦已經有「筆記」關聯，所以沿用它、補成雙向，沒有再開一個名字不同但用途相同的欄位。</p>
+      <p><strong>關聯也不是必填。</strong>一篇沒有特定客戶的靈感，不用硬掛客戶；一個還沒要行動的想法，也不必先變成任務。三邊接好，不代表系統會自動推斷另一邊，填寫時還是要核對。</p>
+
+      <h2 id="example">一個維修案例，三種不同的重點</h2>
+      <p>以下是虛構示例：某位客戶請我處理一臺無法開機的電腦。</p>
+      <ol>
+        <li><strong>客戶頁：</strong>記錄適合聯絡的時段，以及客戶特別在意「資料要保留」。</li>
+        <li><strong>待辦：</strong>寫「週五下午處理電腦無法開機」，填預約時間、地點，關聯這位客戶。</li>
+        <li><strong>筆記：</strong>處理完後，有值得留下的判斷，再記下測試順序、確認的原因、解法與驗證結果，連回客戶和原待辦。</li>
+      </ol>
+      <p>這不是同一張維修紀錄換三個地方貼，而是<strong>各留自己的重點，再用關聯接回原處。</strong>單純完成一件例行工作，沒有新經驗，也不需要硬湊一篇筆記。</p>
+
+      <h2 id="knowledge">維修經驗，留在原本的個人筆記</h2>
+      <p>我的個人筆記不只放維修，也有討論、概念和靈感。所以維修內容沿用「技術型（故障排除）」，再用「案件來源」分個人接案與公司工作；一般討論就讓案件來源留白。</p>
+      <p>寫維修筆記時，我先用這個順序整理：<strong>問題現象 → 檢查過程 → 原因 → 解法 → 驗證結果。</strong>原因還沒確認，就寫「推測」，不把試過一次的方法說成通用答案。</p>
+      <p>至於 CODE 與 PARA，我把它們放在不同層次：CODE 是捕捉、整理、提煉與運用的流程；PARA 幫我歸位與找回。內容仍留在原筆記，不為了「知識歸納」再複製一份正文。</p>
+
+      <h2 id="ai">AI 幫忙整理，不代表每次都要先套模板</h2>
+      <p>我可以先把事情講清楚，再說「幫我整理到個人筆記」。AI 依內容選格式、查有沒有同主題，再決定新增或補進原篇；不必每次由我先開模板填空。</p>
+      <p>但我會把一個界線留清楚：<strong>討論過，不等於已經存好了。</strong>要等實際寫入、讀回確認，再拿到筆記連結，才算完成。模板是輔助，共用的整理規則和存檔核對才是重點。</p>
+
+      <h2 id="limits">這次完成了什麼，還沒有做什麼</h2>
+      <ul>
+        <li><strong>已完成：</strong>客戶主檔、必要欄位、三組雙向關聯與操作入口；原待辦和筆記資料有做前後核對，原有待辦到筆記的連結也保留。</li>
+        <li><strong>有核對：</strong>相關 n8n 流程定義與啟用狀態未改動，原每日提醒程式的唯讀執行通過，沒有發送測試通知。</li>
+        <li><strong>尚未做：</strong>第一筆真實客戶與維修案件的完整使用驗收；沒有開啟每輪對話自動入庫、公司工單同步，或 AI 自動配對客戶。</li>
+      </ul>
+      <p>另外，「個人／公司」分頁只是檢視分類，不是存取權限隔離。這篇只分享整理方法，不放真實客戶資料、內部系統連結、帳密或私人筆記原文。</p>
+      <div class="takeaway"><h2>這次真正留下的經驗</h2><p>資料庫不是越多越完整。先問清楚：這段資料是為了記住一個人、完成一件事，還是留下可重用的判斷？</p><p><strong>把三件事分開，再接起來，才不會為了整理工作，又多養一套需要照顧的工具。</strong></p></div>
+      <p class="source-note">本文整理自我與 AI 一起調整 Notion 工作方式的實作。公開稿已去識別，範例為虛構；結構與讀回核對完成，不代表已驗證所有真實案件或自動化入口。延伸反思：<a href="../tools-means-vs-ends/">工具用到本末倒置：記了一堆步驟，卻沒記下經驗</a>。</p>
+      <div class="article-bottom"><a href="../">← 所有實作筆記</a><a href="../../">韋銘個人網站 ↗</a></div>
+    </article>
+    <aside class="toc" aria-label="文章目錄"><h2>ON THIS PAGE</h2><ol><li><a href="#roles">三種紀錄的分工</a></li><li><a href="#ownership">歸屬與類型</a></li><li><a href="#tasks">維修沿用待辦</a></li><li><a href="#links">三組關聯</a></li><li><a href="#example">虛構維修案例</a></li><li><a href="#knowledge">經驗與知識</a></li><li><a href="#ai">AI 與模板</a></li><li><a href="#limits">完成與未完成</a></li></ol></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 韋銘 / 實作筆記</span><a href="../">回到筆記列表 ↗</a></div></footer>
+</body>
+</html>
