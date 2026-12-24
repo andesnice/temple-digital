@@ -48,4 +48,27 @@ n8n 流程原始設定見 [workflows/notion-projects-public.json](workflows/noti
 - 公開界線：去除 Token、私人身分／頻道／客戶資料；案例自述、官方規則、編輯建議與實測結果分清楚。公開筆記不是內部 STATUS 或可執行操作規範的替代品。
 - AI 基礎課程：`courses/ai-basics/index.html` 為此公開版唯一教材原稿，`ai-basics-handout.md` 為可下載講義；首頁與筆記列表有入口。重點版每步先顯示一句重點、一個操作及完成檢查，範例／觀念按需展開，任務卡與測驗收在可選練習；完整講義仍可下載。六段內容、提示詞與虛構案例另行編寫，僅參考外部公開頁的分段形式，不複製通關碼內容。無服務端、追蹤或資料儲存，進度／任務卡重新整理清除；可離線閱讀，不在頁內呼叫 AI。原附件版保留歷史，不自動雙向同步；後續公開版修改以本 repo 為準。撤回需移除本路由、入口及 sitemap，Notion公開勾選不控制此課程。
 - 分享會：`talks/index.html` 集中展示本人已公開的簡報與補充資料，首頁導覽與獨立區塊提供入口；每張卡片連向原簡報網址，不鏡像原稿、不混列入門課程或私人交接紀錄。新增／撤回卡片只改此頁，新增／撤回本路由同時維護首頁與 sitemap；原簡報內容仍在其既有 repo 維護。
-- 部署：沿用 `main` 根目錄的 GitHub Pages 分支發布，不增加工作流、網站依賴、後端或憑證。版本與驗證以 [STATUS.md](STATUS.md) 為準。
+- 部署：保留 `main` 根目錄的 GitHub Pages 分支發布；Cloudflare Workers Static Assets 另由同份公開原稿建置，不改原 Pages 設定、不新增 n8n 工作流或資料庫。Cloudflare 使用獨立站名，僅新增公開清單的固定唯讀轉接；版本、網址與驗證以 [STATUS.md](STATUS.md) 為準。
+
+
+## Cloudflare 公開站（獨立部署）
+
+Cloudflare 網址：<https://weiming-personal-site.temple-cloud-pilot.workers.dev/>。原 GitHub Pages 保留，分享會卡片仍連向既有外部簡報，不搬動簡報 repo。正式可用性與版本以 STATUS 最新交接為準。
+
+- `cloudflare/public-files.txt` 是明確公開清單；`build.py` 只複製列出的頁面與素材，產出被 Git 忽略的 `cloudflare/dist/`。原始 HTML 不變，建置時才將站內絕對網址／分享圖／sitemap 轉成 Cloudflare 網址，另生成根目錄 robots.txt。新增文章或素材必須同步更新清單。不要直接部署 repo 根目錄；STATUS、README、workflow、截圖、測試、憑證與部署工具不屬於網站資產。
+- `cloudflare/wrangler.jsonc` 指定獨立 Worker `weiming-personal-site`、static assets、正常目錄斜線及 404 行為；不配置資料庫、儲存、定時器、DNS 或付費產品。原其他 Worker 不變。
+- `cloudflare/worker.mjs` 僅在 `/api/public-projects` 轉接原公開 webhook，只有 GET／HEAD，固定上游、不接受查詢參數、不轉送訪客 cookie／Authorization，只輸出公開的 title／summary／category／安全 URL。6 秒逾時、no-store，失敗顯示原重試介面，沒有快取／靜態備份。其他路徑交由明確公開資產處理，私有檔案為 404。
+- Cloudflare 建置版前端改讀同源 `/api/public-projects`，原 GitHub Pages 仍直接讀既有公開 API。這是公開清單讀取轉接，不是在 Cloudflare 架設 n8n；不修改原 n8n workflow、CORS、Notion 範圍或公開勾選語意。
+- 部署使用 main 已授權的 Cloudflare CLI 身分，認證留在原受限 CLI home，不進 repo、不複製給專案分身。本 repo 不包含 token 或帳戶登入；執行時由操作者的合法 CLI／環境選定帳戶。
+
+手動建置與驗證（使用已安裝的官方 Wrangler）：
+
+```sh
+python3 cloudflare/build.py --site-url https://weiming-personal-site.temple-cloud-pilot.workers.dev
+node --test cloudflare/worker.test.mjs
+wrangler deploy --config cloudflare/wrangler.jsonc --dry-run
+# 核對帳戶、站名及 public 清單後：
+wrangler deploy --config cloudflare/wrangler.jsonc
+```
+
+Cloudflare 目前是手動發布，不宣稱 GitHub push 會自動同步 Cloudflare；原 Pages 自動發布保持。每次發布後核對版本、全部公開檔案、手機／桌機導覽、即時清單及未公開路徑的 404。回復僅針對此獨立 Worker 的先前部署，不動原 Pages、DNS 或其他應用；沒有前一版本時先保留原站，不自動刪資料。
