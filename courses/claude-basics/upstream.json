@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/teddashh/Training-System",
+  "commit": "68e365c9a2603fdb9ef786dea14f5f1ae645d8e4",
+  "path": "vendor/scormly/public/scorm-player",
+  "license": "MIT",
+  "files": {
+    "player/player.js": "952f016173d50e76138f3ab7b8716cab0bafc7ff758ce6c647e74c436227093d",
+    "player/player.css": "e30406c0933923d1e602407982832efdb1b0263dfca9f847fe203c155944ee3f",
+    "player/scorm.js": "9ed16d26a2d46fd08447a94c023340309b032f37bcb285557f58681fab301568"
+  }
+}
