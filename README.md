@@ -53,10 +53,10 @@ n8n 流程原始設定見 [workflows/notion-projects-public.json](workflows/noti
 
 ## Cloudflare 公開站（獨立部署）
 
-Cloudflare 網址：<https://weiming-personal-site.temple-cloud-pilot.workers.dev/>。原 GitHub Pages 保留，分享會卡片仍連向既有外部簡報，不搬動簡報 repo。正式可用性與版本以 STATUS 最新交接為準。
+Cloudflare 正式網域：<https://pangyou.xyz/>；原 <https://weiming-personal-site.temple-cloud-pilot.workers.dev/> 入口保留。原 GitHub Pages 保留，分享會卡片仍連向既有外部簡報，不搬動簡報 repo。正式可用性與版本以 STATUS 最新交接為準。
 
 - `cloudflare/public-files.txt` 是明確公開清單；`build.py` 只複製列出的頁面與素材，產出被 Git 忽略的 `cloudflare/dist/`。原始 HTML 不變，建置時才將站內絕對網址／分享圖／sitemap 轉成 Cloudflare 網址，另生成根目錄 robots.txt。新增文章或素材必須同步更新清單。不要直接部署 repo 根目錄；STATUS、README、workflow、截圖、測試、憑證與部署工具不屬於網站資產。
-- `cloudflare/wrangler.jsonc` 指定獨立 Worker `weiming-personal-site`、static assets、正常目錄斜線及 404 行為；不配置資料庫、儲存、定時器、DNS 或付費產品。原其他 Worker 不變。
+- `cloudflare/wrangler.jsonc` 指定獨立 Worker `weiming-personal-site`、static assets、正常目錄斜線及 404 行為；以 Custom Domain 綁定 `pangyou.xyz`，由 Cloudflare 管理該站的 DNS 指向與 HTTPS 憑證；保留 workers.dev 入口、郵件與其他服務記錄。不配置資料庫、儲存、定時器或付費產品，原其他 Worker 不變。
 - `cloudflare/worker.mjs` 僅在 `/api/public-projects` 轉接原公開 webhook，只有 GET／HEAD，固定上游、不接受查詢參數、不轉送訪客 cookie／Authorization，只輸出公開的 title／summary／category／安全 URL。6 秒逾時、no-store，失敗顯示原重試介面，沒有快取／靜態備份。其他路徑交由明確公開資產處理，私有檔案為 404。
 - Cloudflare 建置版前端改讀同源 `/api/public-projects`，原 GitHub Pages 仍直接讀既有公開 API。這是公開清單讀取轉接，不是在 Cloudflare 架設 n8n；不修改原 n8n workflow、CORS、Notion 範圍或公開勾選語意。
 - 部署使用 main 已授權的 Cloudflare CLI 身分，認證留在原受限 CLI home，不進 repo、不複製給專案分身。本 repo 不包含 token 或帳戶登入；執行時由操作者的合法 CLI／環境選定帳戶。
@@ -64,11 +64,11 @@ Cloudflare 網址：<https://weiming-personal-site.temple-cloud-pilot.workers.de
 手動建置與驗證（使用已安裝的官方 Wrangler）：
 
 ```sh
-python3 cloudflare/build.py --site-url https://weiming-personal-site.temple-cloud-pilot.workers.dev
+python3 cloudflare/build.py --site-url https://pangyou.xyz
 node --test cloudflare/worker.test.mjs
 wrangler deploy --config cloudflare/wrangler.jsonc --dry-run
 # 核對帳戶、站名及 public 清單後：
 wrangler deploy --config cloudflare/wrangler.jsonc
 ```
 
-Cloudflare 目前是手動發布，不宣稱 GitHub push 會自動同步 Cloudflare；原 Pages 自動發布保持。每次發布後核對版本、全部公開檔案、手機／桌機導覽、即時清單及未公開路徑的 404。回復僅針對此獨立 Worker 的先前部署，不動原 Pages、DNS 或其他應用；沒有前一版本時先保留原站，不自動刪資料。
+Cloudflare 目前是手動發布，不宣稱 GitHub push 會自動同步 Cloudflare；原 Pages 自動發布保持。每次發布後核對版本、全部公開檔案、手機／桌機導覽、即時清單及未公開路徑的 404。回復僅針對此獨立 Worker 的先前部署，不動原 Pages、郵件或其他應用；網域綁定與內容版本分開回復，不以舊版設定移除已授權網域。沒有前一版本時先保留原站，不自動刪資料。
