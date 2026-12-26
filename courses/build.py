@@ -23,6 +23,24 @@ def exercise(lesson):
             '<span class="copy-status" role="status"></span></div>')
 
 
+def explanation(lesson):
+    parts = ['<section class="okr-explanation"><h4>' + esc(v['title']) + '</h4><p>' + esc(v['text']) + '</p></section>' for v in lesson.get('story', [])]
+    pic = lesson.get('image')
+    if pic:
+        parts.append('<figure class="okr-figure"><img loading="lazy" src="' + esc(pic['src'], quote=True) + '" width="' + str(pic['width']) + '" height="' + str(pic['height']) + '" alt="' + esc(pic['alt'], quote=True) + '"><figcaption>' + esc(pic['caption']) + '</figcaption></figure>')
+    return ''.join(parts)
+
+
+def visual_guide(data):
+    g = data['guide']
+    cards = ''.join('<li class="okr-story-card" data-okr-card="' + str(i) + '"><span class="okr-label">' + esc(v['label']) + '</span><h3>' + esc(v['title']) + '</h3><p>' + esc(v['text']) + '</p></li>' for i, v in enumerate(g['cards']))
+    buttons = ''.join('<button type="button" data-okr-step="' + str(i) + '" aria-pressed="false">' + str(i + 1) + ' ' + esc(v['label'].split('｜')[0]) + '</button>' for i, v in enumerate(g['cards']))
+    dots = ''.join('<span class="okr-person' + (' is-counted' if i < g['current'] else '') + '" aria-hidden="true"></span>' for i in range(g['total']))
+    return f'''<section class="okr-guide" id="okr-story" aria-labelledby="okr-story-title"><p class="eyebrow">A STORY, NOT A SPREADSHEET</p><h2 id="okr-story-title">{esc(g['title'])}</h2><p class="okr-intro">{esc(g['intro'])}</p>
+<div class="okr-demo" data-okr-demo><div class="okr-controls" hidden><button type="button" data-okr-play>播放四個步驟</button><button type="button" data-okr-stop disabled>暫停</button><div class="okr-step-buttons" role="group" aria-label="選擇故事步驟">{buttons}</div></div><p class="okr-motion-note">動畫需按播放才開始，也能直接點步驟；四個步驟的文字一直都在下方。</p><div class="okr-track" aria-hidden="true"><span class="okr-station">1</span><span class="okr-station">2</span><span class="okr-station">3</span><span class="okr-station">4</span><span class="okr-token"></span></div><p class="okr-announcement" data-okr-announcement role="status" aria-live="polite">第 1 步：{esc(g["cards"][0]["title"])}</p><ol class="okr-story-grid">{cards}</ol></div>
+<section class="okr-counter" aria-labelledby="okr-counter-title"><h3 id="okr-counter-title">{esc(g['slider_title'])}</h3><p>{esc(g['slider_intro'])}</p><div class="okr-range-controls" hidden><label for="okr-people">這週能自己完成的人數（同一組 20 人）</label><input id="okr-people" data-baseline="{g['baseline']}" data-target="{g['target']}" type="range" min="0" max="{g['total']}" value="{g['current']}" step="1"><p class="okr-range-help">可拖曳，也可用鍵盤方向鍵調整。以下只演示 KR1，不會替真實活動填資料。</p></div><div class="okr-people" aria-hidden="true">{dots}</div><p class="okr-result" data-okr-result role="status" aria-live="polite">本週 12／20 人能自己完成；比原本多 4 人，距離目標還差 4 人。</p><div class="okr-reference"><span>原本：8 人</span><span>期末目標：至少 16 人</span><span>總人數：20 人</span></div><p>深綠色圓點代表這週能獨立完成的人，空心圓點代表仍需協助的人。這是虛構示意，不是本站蒐集的學員資料。</p></section><p class="okr-summary">{esc(g['summary'])}</p></section>'''
+
+
 def head(title, description, path, extra=''):
     title, description, url = esc(title), esc(description), BASE + '/courses/' + path
     return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8">
@@ -62,12 +80,14 @@ def build_course(entry):
             block('quiz', {'showAnswers': True, 'shuffleOptions': True, 'passingScore': 100,
                 'questions': [{'id': key + '-q', 'type': 'single', 'prompt': q['prompt'], 'feedback': q['feedback'],
                 'options': [{'id': key + '-o' + str(i), 'text': t, 'correct': i == q['answer']} for i, t in enumerate(q['options'])]}]}, key + '-quiz')]
+        if explanation(lesson):
+            content.insert(1, block('paragraph', {'html': explanation(lesson)}, key + '-explanation'))
         lessons.append({'id': key, 'title': lesson['title'], 'status': 'published', 'blocks': content})
-        transcript.append(f'<article id="reading-{n}"><h3>{n:02d} · {esc(lesson["title"])}</h3><p><strong>{esc(lesson["point"])}</strong></p><p>{esc(lesson["action"])}</p><ol>'
+        transcript.append(f'<article id="reading-{n}"><h3>{n:02d} · {esc(lesson["title"])}</h3><p><strong>{esc(lesson["point"])}</strong></p>' + explanation(lesson) + f'<p>{esc(lesson["action"])}</p><ol>'
             + ''.join('<li>' + esc(v) + '</li>' for v in lesson['steps']) + '</ol>' + exercise(lesson)
             + '<p>' + esc(lesson['example']) + '</p><p class="check"><strong>完成檢查：</strong>' + esc(lesson['check']) + '</p><p>' + esc(lesson['takeaway']) + '</p>'
             + '<details><summary>自我檢查：' + esc(q['prompt']) + '</summary><p>' + esc(q['options'][q['answer']]) + '</p><p>' + esc(q['feedback']) + '</p></details></article>')
-        handout += [f'## {n}. {lesson["title"]}（{lesson["minutes"]} 分鐘）', lesson['point'], '操作：' + lesson['action'],
+        handout += [f'## {n}. {lesson["title"]}（{lesson["minutes"]} 分鐘）', lesson['point'], *[('### ' + v['title'] + '\n\n' + v['text']) for v in lesson.get('story', [])], *(['![' + lesson['image']['alt'] + '](' + lesson['image']['src'] + ')\n\n' + lesson['image']['caption']] if lesson.get('image') else []), '操作：' + lesson['action'],
             *[f'{i}. {v}' for i, v in enumerate(lesson['steps'], 1)], '### 練習內容\n```text\n' + lesson['exercise'] + '\n```',
             '示意：' + lesson['example'], '完成檢查：' + lesson['check'], lesson['takeaway'], '自我檢查：' + q['prompt'],
             '參考答案：' + q['options'][q['answer']], q['feedback']]
@@ -89,6 +109,8 @@ def build_course(entry):
     extra = '''<link rel="stylesheet" href="../claude-basics/player/player.css"><link rel="stylesheet" href="../claude-basics/course.css">
 <script defer src="course-data.js"></script><script defer src="../claude-basics/local-runtime.js"></script>
 <script defer src="../claude-basics/player/scorm.js"></script><script defer src="../claude-basics/player/player.js"></script><script defer src="../claude-basics/page.js"></script>'''
+    if data.get('article_first'):
+        extra += '<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>'
     page = head(data['title'], data['description'], slug + '/', extra + '<script type="application/ld+json">' + schema + '</script>')
     page += f'''<body data-course-key="pangyou:{slug}:v1" data-copy-label="已複製練習內容，可以貼到自己的練習頁。">
 <header class="site-bar"><a class="wordmark" href="../../">鵬遊<span>／學習小站</span></a><nav aria-label="網站導覽"><a href="../">免費課程</a><a href="../../notes/">實作筆記</a><button id="overview-button" type="button" hidden>課程總覽</button></nav></header>
@@ -101,6 +123,13 @@ def build_course(entry):
 <noscript><p class="no-script">目前 JavaScript 未啟用：請展開完整文字版，或下載講義學習。</p></noscript></main>
 <section id="classroom" hidden aria-label="互動學習區"><p class="learning-note">''' + esc(data['learning_note']) + ''' 練習不計正式成績；本站不會讀取或修改你的工作空間。</p><div id="app"></div></section>
 <footer class="site-footer"><a href="../">← 免費課程</a><span>鵬遊 · 把工具用成自己的方法。</span><a href="../../">個人網站</a></footer></body></html>'''
+    if data.get('article_first'):
+        page = page.replace('<a class="primary start-learning" href="#transcript">開始第一課 ↗</a>', '<a class="primary" href="#okr-story">從圖解開始看 ↓</a>')
+        page = page.replace('<section class="course-map"', visual_guide(data) + '<section class="course-map"', 1)
+        page = page.replace('<details id="transcript"><summary>想先看內容？展開完整文字版</summary><p>不開 JavaScript 也能閱讀下方四課。</p>', '<details id="transcript" open><summary>完整白話文章 · 預設展開</summary><p>直接從頭往下讀就好，不用先進播放器。四段共用同一個例子。</p>')
+        page = page.replace('<a href="handout.md" download>', '<a class="start-learning" href="#transcript">想分課練習？進入互動版 →</a><a href="handout.md" download>', 1)
+        page = page.replace('請展開完整文字版，或下載講義學習。', '完整白話文章與圖解已展開，也可下載講義學習。')
+        page = page.replace('<body data-course-key=', '<body class="okr-article-page" data-course-key=', 1)
     (dest / 'index.html').write_text(page)
 
 

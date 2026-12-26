@@ -1,7 +1,7 @@
 window.__SCORMLY_COURSE__ = {
   "id": "pangyou-okr-basics-v1",
   "title": "OKR 新手入門",
-  "description": "40 分鐘、4 個單元。分清目標、關鍵成果與行動，寫出一組有期限、能驗證的 OKR，再做一次週檢視。",
+  "description": "用一場 20 人的新手讀書會，白話說清楚目標、成果和做法。從頭讀就能懂，附圖解、步驟動畫與自己能填的範例；約 40 分鐘。",
   "theme": "forest",
   "settings": {
     "completion": "view",
@@ -13,7 +13,7 @@ window.__SCORMLY_COURSE__ = {
     "showProgress": true,
     "blockAnimation": "none",
     "lessonTransition": "none",
-    "finishMessage": "請拿出你寫的一組 OKR：成果可驗證，行動可調整，尚未量到的數字就留待測量。 閱讀進度不代表實作通過，也不是正式考試或證書。"
+    "finishMessage": "拿出你的目標、成果證據與下一步：能說清楚想改善什麼、怎麼核對，就有了第一版。 閱讀進度不代表實作通過，也不是正式考試或證書。"
   },
   "intro": {
     "enabled": true,
@@ -33,7 +33,7 @@ window.__SCORMLY_COURSE__ = {
   "lessons": [
     {
       "id": "outcome",
-      "title": "先分清成果與忙碌",
+      "title": "先分清楚：想去哪、怎麼知道、怎麼走",
       "status": "published",
       "blocks": [
         {
@@ -43,7 +43,15 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "variant": "tip",
             "title": "這一課只記一件事",
-            "text": "目標說明想改變什麼；關鍵成果用可驗證的結果判斷改變；行動是嘗試的方法。"
+            "text": "目標是想變好的樣子；成果是判斷有沒有變好的證據；行動是你打算試的方法。"
+          }
+        },
+        {
+          "id": "outcome-explanation",
+          "type": "paragraph",
+          "settings": {},
+          "data": {
+            "html": "<section class=\"okr-explanation\"><h4>一整週很忙，為什麼還是不知道進步在哪？</h4><p>訊息回了、會議開了、文件也交了，但到了週末，卻很難說出到底改善了什麼。OKR 就是在做事之前，先把「怎樣才算有進步」講清楚。它不是另外一張更長的待辦清單。</p></section><section class=\"okr-explanation\"><h4>小安不是不努力，而是少了一把尺</h4><p>小安上次做了 20 張簡報，順利辦完讀書會。可是 20 位新手裡，只有 8 位能不靠旁人提示，自己打開筆記、寫下三個重點。「活動辦完了」和「大家學會了」，其實是兩件事。</p></section><section class=\"okr-explanation\"><h4>把三個詞翻成日常會說的話</h4><p>O 像想去的地方：讓新手自己做完。KR 像到站的路標：四週後，同一組 20 人裡至少 16 人能獨立完成。行動是選哪條路：改短說明、加圖、試教。路可以換，但不能到了最後才改路標，假裝自己已經到站。</p></section><section class=\"okr-explanation\"><h4>行動重要，但做了不一定等於有效</h4><p>講義當然要有人做。只是「講義完成」不能單獨證明「學員學會」。如果講義做好了，新手還是卡住，就知道應該回頭調整說明，而不是只繼續加頁數。</p></section><figure class=\"okr-figure\"><img loading=\"lazy\" src=\"busy-or-better.svg\" width=\"480\" height=\"300\" alt=\"左邊是做了二十頁簡報的紙張；右邊是二十位新手中八位能獨立完成的點點圖。工作產物與學習成果是不同問題。\"><figcaption>圖 1｜左邊問「做了多少」，右邊問「對人有沒有幫助」。這個例子先把右邊當成改善的依據。</figcaption></figure>"
           }
         },
         {
@@ -60,7 +68,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<p>把「我要把新手讀書會辦好」拆成想達到的改變、證據與準備工作。</p>"
+            "html": "<p>先不用記英文。拿讀書會這件事，分別寫下「想改善什麼」「怎麼知道有效」「先做什麼」。</p>"
           }
         },
         {
@@ -70,9 +78,9 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "ordered": true,
             "items": [
-              "先問：對誰來說，什麼會變得更好？把目標縮到一個月的一場虛構讀書會。",
-              "再問：看見什麼結果，才相信新手能跟上？先寫出可觀察的成果，不要只數做了幾份文件。",
-              "最後才列做法，例如改說明、試教與補範例。這些行動可以換，成果判準不能為了好看偷偷換。"
+              "在紙上寫三行：想改善的狀況、怎樣知道有改善、先試的做法。",
+              "把「改講義」放在做法，把「新手自己做完」放在想改善的狀況。",
+              "替成果補一句可核對的話：四週後，20 人裡至少 16 人能自己完成同一個練習。"
             ]
           }
         },
@@ -81,7 +89,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<div class=\"prompt-card\"><div class=\"prompt-top\"><strong>動手練習 · 可複製</strong><button type=\"button\" class=\"copy-prompt\">複製練習內容</button></div><pre tabindex=\"0\">請分成三欄\n想改變：讓第一次參加的人能自行完成入門練習\n成果證據：現場獨立完成練習的人數\n準備行動：改講義、試教、補常見問題</pre><span class=\"copy-status\" role=\"status\"></span></div>"
+            "html": "<div class=\"prompt-card\"><div class=\"prompt-top\"><strong>動手練習 · 可複製</strong><button type=\"button\" class=\"copy-prompt\">複製練習內容</button></div><pre tabindex=\"0\">想改善：第一次來的人，也能自己完成筆記練習。\n怎麼知道：四週後，同一組 20 人，至少 16 人能獨立完成。\n先試什麼：把第一步說明改成一張圖，找人試做。\n\n換成我的事：\n我想改善＿＿。\n看見＿＿，才知道有進步。\n我先試＿＿。</pre><span class=\"copy-status\" role=\"status\"></span></div>"
           }
         },
         {
@@ -89,7 +97,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<details class=\"course-detail\"><summary>看示意與說明</summary><p>做了十頁簡報，是交付一個產物；參加者是否能自己完成任務，才是這個案例想觀察的改變。特定專案也可能需要交付型里程碑，重點是它是否真的代表目標進展。</p></details>"
+            "html": "<details class=\"course-detail\"><summary>看示意與說明</summary><p>反例：「做 20 張簡報」只告訴你交付了什麼。比較直接對應目標的成果是：「20 位新手中，有 16 位不靠提示完成練習。」兩句都能記錄，但回答的是不同問題。</p></details>"
           }
         },
         {
@@ -99,7 +107,7 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "variant": "note",
             "title": "完成檢查",
-            "text": "你能把「改講義」和「新手獨立完成」放到不同欄，說出兩者差別。"
+            "text": "你能說出：改講義是做法，新手自己做完才是這次想看到的結果。"
           }
         },
         {
@@ -107,7 +115,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<p>不是所有工作都要變成 OKR。先用一件需要聚焦改善的事練習，不把例行工作硬套成口號。</p>"
+            "html": "<p>不是所有工作都得套 OKR。例行繳費、固定寄信照清單做就好；先用一件你想改善的事來練習。</p>"
           }
         },
         {
@@ -158,7 +166,7 @@ window.__SCORMLY_COURSE__ = {
     },
     {
       "id": "write-objective",
-      "title": "寫一個不貪心的目標",
+      "title": "目標不要大：這四週，先讓一件事變好",
       "status": "published",
       "blocks": [
         {
@@ -168,7 +176,15 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "variant": "tip",
             "title": "這一課只記一件事",
-            "text": "先寫清楚對象、想改善的狀態與時間範圍，再讓數字落在關鍵成果裡。"
+            "text": "好目標先讓人知道「誰的什麼問題，要變得比較好」。不用先寫得很厲害。"
+          }
+        },
+        {
+          "id": "write-objective-explanation",
+          "type": "paragraph",
+          "settings": {},
+          "data": {
+            "html": "<section class=\"okr-explanation\"><h4>「把活動辦好」太大，每個人會各自想像</h4><p>有人以為要多招生，有人想增加收入，有人想把教室布置漂亮。不是這些事不重要，而是同一句話塞太多意思，就很難一起判斷有沒有做到。</p></section><section class=\"okr-explanation\"><h4>把鏡頭拉近，只選這輪最想改的一件事</h4><p>小安這輪先選「第一次來的人，也能自己完成練習」。要改善的是學習，不是招生或營收。準備工作因此有了方向：先看新手在哪一步卡住，比再多發幾篇宣傳文更貼近這個目標。</p></section><section class=\"okr-explanation\"><h4>再補日期、負責人，以及這次先不做什麼</h4><p>本例用四週做一輪，由小安負責追蹤。你要填自己的真實起訖日期和負責人；四週不是 OKR 的強制規格。再寫「這次先不追求更多招生」，讓時間有限時，有辦法判斷哪件事先做。先不做，不代表永遠不做。</p></section><figure class=\"okr-figure\"><img loading=\"lazy\" src=\"okr-tree.svg\" width=\"480\" height=\"380\" alt=\"樹狀圖：上方是一個目標，中間是成果證據，下方是可調整的行動。行動支持成果，成果用來檢查目標。\"><figcaption>圖 2｜先決定方向，再放檢查的尺，最後才列要做的事。不要讓待辦清單反過來決定目標。</figcaption></figure>"
           }
         },
         {
@@ -185,7 +201,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<p>替虛構讀書會寫一個 4 週目標，避免同時塞進招生、營收、滿意度和品牌四件事。</p>"
+            "html": "<p>用「這段期間，我想讓誰，從什麼困擾，變成什麼狀態」寫一句話。</p>"
           }
         },
         {
@@ -195,9 +211,9 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "ordered": true,
             "items": [
-              "選擇這四週最重要的改變：本課選「第一次參加也能跟上」。",
-              "寫出一個對象清楚、能理解的句子，另標檢視截止日與負責人。日期自行填，不當成真實活動公告。",
-              "讀一次：如果達成兩項關鍵成果，是否足以支持這個目標？如果還有五件不相關的願望，先移出本輪。"
+              "寫出遇到困難的人：第一次參加的學員。",
+              "寫出希望的改變：從需要一直問人，變成能自行完成練習。",
+              "補上日期、負責人，以及這一輪先不處理的一件事。"
             ]
           }
         },
@@ -206,7 +222,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<div class=\"prompt-card\"><div class=\"prompt-top\"><strong>動手練習 · 可複製</strong><button type=\"button\" class=\"copy-prompt\">複製練習內容</button></div><pre tabindex=\"0\">目標 O：讓第一次參加的學員，能清楚理解並完成讀書會入門練習。\n期間：從＿＿到＿＿，共 4 週\n負責人：＿＿\n本輪不處理：招生人數成長、營收與跨平台宣傳</pre><span class=\"copy-status\" role=\"status\"></span></div>"
+            "html": "<div class=\"prompt-card\"><div class=\"prompt-top\"><strong>動手練習 · 可複製</strong><button type=\"button\" class=\"copy-prompt\">複製練習內容</button></div><pre tabindex=\"0\">目標 O：讓第一次來的人，也能自己完成筆記練習。\n期間：＿＿日期，到＿＿日期。\n負責追蹤：＿＿。\n這輪先不做：增加招生人數、營收與跨平台宣傳。\n\n我的目標：讓＿＿，從＿＿，變成＿＿。</pre><span class=\"copy-status\" role=\"status\"></span></div>"
           }
         },
         {
@@ -214,7 +230,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<details class=\"course-detail\"><summary>看示意與說明</summary><p>「全方位提升活動品質並打造業界第一」很難落地。這一課的目標只談新手能否跟上；不表示招生不重要，而是本輪先不把它混成另一個目標。</p></details>"
+            "html": "<details class=\"course-detail\"><summary>看示意與說明</summary><p>太大：「全方位提升活動品質。」比較清楚：「讓第一次來的人，也能自己完成入門練習。」先講清楚改變，再用 KR 補上人數和判準。</p></details>"
           }
         },
         {
@@ -224,7 +240,7 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "variant": "note",
             "title": "完成檢查",
-            "text": "你寫得出一個目標、明確期間、負責人，以及至少一件本輪不做的事。"
+            "text": "把目標念給別人聽，他能知道你在幫誰、想改善什麼，而不只是聽到一串好聽的詞。"
           }
         },
         {
@@ -232,7 +248,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<p>四週是一個方便練習的週期，不是 OKR 的強制規格；真實團隊可依工作節奏調整。</p>"
+            "html": "<p>一開始先寫一個目標就夠。先能用它決定「這週把時間花在哪裡」，比填滿很多張表重要。</p>"
           }
         },
         {
@@ -283,7 +299,7 @@ window.__SCORMLY_COURSE__ = {
     },
     {
       "id": "measurable-kr",
-      "title": "讓關鍵成果有證據",
+      "title": "成果怎麼寫：別只寫提升，要能回頭核對",
       "status": "published",
       "blocks": [
         {
@@ -293,7 +309,15 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "variant": "tip",
             "title": "這一課只記一件事",
-            "text": "每個 KR 都要講清楚量什麼、基準與目標、何時核對、到哪裡找證據。"
+            "text": "KR 就是「怎樣才算有進步」的約定。要有目前狀況、想達到的結果、核對時間和證據。"
+          }
+        },
+        {
+          "id": "measurable-kr-explanation",
+          "type": "paragraph",
+          "settings": {},
+          "data": {
+            "html": "<section class=\"okr-explanation\"><h4>先量一次現在怎麼樣，這叫基準</h4><p>小安請同一組 20 位新手做小練習，不在旁邊提示。8 人能自己打開筆記、寫下三個重點。8 人就是起點。如果你沒有量過，就寫「目前狀況待測」，並安排測量，別把範例數字當成自己的現況。</p></section><section class=\"okr-explanation\"><h4>再約好：到期時，怎樣才算有改善</h4><p>完整的 KR1 是：「四週後，同一組 20 位新手中，能不靠提示完成入門練習的人，從 8 人增加到至少 16 人。」對象、起點、目標和期限都有了，才有辦法回頭核對。16 人只是教學設定，不是適合每場活動的標準，也不是保證能達成。</p></section><section class=\"okr-explanation\"><h4>「自己完成」也要先講清楚</h4><p>本例定義為：在 10 分鐘內，沒有旁人逐步提示，自己打開筆記、寫下三個重點。前後用同一組人、相同判準和相近難度，才比較能看出變化。若有人缺席或換了題目，要把差異記下來。</p></section><section class=\"okr-explanation\"><h4>證據不用華麗，但要找得到</h4><p>一張匿名彙總表就夠：測試日期、參與人數、獨立完成人數、判準和紀錄位置。不要只留「大家感覺有進步」，也不用為了學 OKR 公開學員姓名或私人資料。</p></section><section class=\"okr-explanation\"><h4>什麼時候需要第二項成果？</h4><p>如果只會照做、卻不理解原因，還不足以支持目標，就加一個不同面向的檢查。本課 KR2 是：同一組 20 人，三題核心理解題全對的人，從 10 人增加到至少 17 人。先看懂 KR1 就可以開始，不必急著把所有指標加進來。</p></section>"
           }
         },
         {
@@ -310,7 +334,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<p>為剛剛的目標寫兩項成果。以下只是一組教學案例，不是保證能達成的標準。</p>"
+            "html": "<p>先寫好一項成果，再視需要補第二項。不用一開始就追求一大排數字。</p>"
           }
         },
         {
@@ -320,9 +344,9 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "ordered": true,
             "items": [
-              "KR1：在本輪 20 位虛構新手中，指定任務獨立完成者由基準測試 8 人提升至期末至少 16 人；同一組人、同一份判準。",
-              "KR2：由同一組人回答 3 題核心理解題，三題全對者由 10 人提升至至少 17 人；保留匿名答題彙總。",
-              "標上負責人、期末日期和證據位置。若你沒有真實基準，請寫「待基準測量」並安排測量，不要把範例 8 人和 10 人當成你的現況。"
+              "記目前狀況；不知道就標待測，安排第一次測量。",
+              "把「提升學習成效」改寫成有人數、日期和明確判準的成果句。",
+              "註明證據在哪裡、由誰記錄；需要時才補另一個面向，不重複湊數。"
             ]
           }
         },
@@ -331,7 +355,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<div class=\"prompt-card\"><div class=\"prompt-top\"><strong>動手練習 · 可複製</strong><button type=\"button\" class=\"copy-prompt\">複製練習內容</button></div><pre tabindex=\"0\">KR1｜獨立完成入門任務：8/20 → 至少 16/20\nKR2｜三題核心題全對：10/20 → 至少 17/20\n核對時間：本輪期末，自填日期\n證據：同一組人的匿名測試彙總\n負責人：＿＿\n行動候選：先觀察卡關處，再修改一份說明</pre><span class=\"copy-status\" role=\"status\"></span></div>"
+            "html": "<div class=\"prompt-card\"><div class=\"prompt-top\"><strong>動手練習 · 可複製</strong><button type=\"button\" class=\"copy-prompt\">複製練習內容</button></div><pre tabindex=\"0\">KR1：在＿＿日期前，同一組 20 人中，\n能在 10 分鐘內、不靠提示完成入門練習的人，\n由 8 人增加到至少 16 人。\n證據：每週匿名測試彙總，位置＿＿。\n負責記錄：＿＿。\n\n選用 KR2：三題核心題全對的人，由 10 人增加到至少 17 人。\n\n我的版本：在＿＿之前，＿＿從＿＿變成＿＿。\n怎麼量：＿＿。證據在哪裡：＿＿。</pre><span class=\"copy-status\" role=\"status\"></span></div>"
           }
         },
         {
@@ -339,7 +363,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<details class=\"course-detail\"><summary>看示意與說明</summary><p>完成 16/20 = 80%，但這只是該組人的觀察值，不能說所有新手都會成功。人員中途變更時，要註明人數與比較限制，不把分母縮小後假裝進步。</p></details>"
+            "html": "<details class=\"course-detail\"><summary>看示意與說明</summary><p>「寄出五封提醒信」是做法。如果想改善的是學員會不會操作，光寄信還不能證明有效。「大家很滿意」也不夠；若要用滿意度當成果，仍需說明問誰、怎麼問，以及起點與目標。</p></details>"
           }
         },
         {
@@ -349,7 +373,7 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "variant": "note",
             "title": "完成檢查",
-            "text": "你能從成果句找到分母、目標值、期限和資料來源；不知道的基準明寫待測。"
+            "text": "別人讀你的 KR，就知道何時、對誰、用什麼規則檢查；不知道的起點有誠實標出。"
           }
         },
         {
@@ -357,7 +381,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<p>KR 的數字不是裝飾，也不是只要寫得很高就有企圖心。要能檢查、能說明，且與目標有因果上的合理連結。</p>"
+            "html": "<p>數字是幫你看清變化，不是裝飾。真實目標要依自己的起點、時間和資源決定，不能直接套用這裡的 16 人。</p>"
           }
         },
         {
@@ -408,7 +432,7 @@ window.__SCORMLY_COURSE__ = {
     },
     {
       "id": "weekly-check",
-      "title": "每週看證據，調整做法",
+      "title": "每週怎麼看：先看有沒有變好，再決定怎麼做",
       "status": "published",
       "blocks": [
         {
@@ -418,7 +442,15 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "variant": "tip",
             "title": "這一課只記一件事",
-            "text": "檢視成果有沒有接近目標，再決定保留、修改或停止哪個做法。"
+            "text": "每週不是報告自己多忙，而是看成果有沒有前進，再挑一個做法調整。"
+          }
+        },
+        {
+          "id": "weekly-check-explanation",
+          "type": "paragraph",
+          "settings": {},
+          "data": {
+            "html": "<section class=\"okr-explanation\"><h4>一週後，先看新測到的結果</h4><p>小安用相同規則再測一次，本週 12 人能自己完成。先記 12／20，附測試日期和紀錄位置。原本是 8 人，現在多 4 人能完成；目標是 16 人，所以還差 4 人。看懂這些，就已經能開始決定下一步。</p></section><section class=\"okr-explanation\"><h4>先看人數，不必急著算分數</h4><p>12／20 表示現在這組人有六成能完成；16／20 表示希望到期時至少八成能完成。如果只看「8 人到 16 人」這段改善差距，12 人則剛好在中間。這是三個不同問題，不要混成同一個百分比，更不能說成成功機率。</p></section><section class=\"okr-explanation\"><h4>找卡點，不是先責怪人</h4><p>小安觀察到，需要提示的人常卡在第一步，不知道按哪個入口。這只是觀察，還不代表證明了原因。下週先試把第一步改成大圖，其他練習規則先不變，再量一次，看看是否有幫助。</p></section><section class=\"okr-explanation\"><h4>做法可以換，原始目標不要偷偷改</h4><p>如果新圖沒幫助，就誠實記下，換一個方法試。不要為了顯示達標，把 16 改成 12、刪掉缺席者，或把需要提示也算成獨立完成。如果工作方向真的改了，可以明說調整或停止目標，留下理由和原紀錄。</p></section><section class=\"okr-explanation\"><h4>到期時，留下下一輪能用的經驗</h4><p>四週結束，先記實際達到多少，再看哪些做法可能有用、哪些仍不確定。OKR 的價值是讓下一輪更有根據，不是把所有人的績效壓成一個總分，也不是讓每張進度表都變綠。</p></section><figure class=\"okr-figure\"><img loading=\"lazy\" src=\"weekly-check.svg\" width=\"480\" height=\"360\" alt=\"同一組二十人的三排點點圖：原本八人、本週十二人、期末目標十六人。本週比原本多四人，距離目標還差四人。\"><figcaption>圖 3｜先看人數就好：8 → 12 → 16。有改善，但尚未達到約好的目標；接著調整做法。</figcaption></figure>"
           }
         },
         {
@@ -435,7 +467,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<p>用一張週檢視卡，把「我很忙」換成「本週知道了什麼」。</p>"
+            "html": "<p>用「現在多少、離目標多遠、卡在哪、下週先改什麼」做一次十分鐘檢查。</p>"
           }
         },
         {
@@ -445,9 +477,9 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "ordered": true,
             "items": [
-              "記錄本週觀察：虛構試測 20 人中，12 人能獨立完成、14 人三題全對；附測試日期與紀錄位置。",
-              "比較基準與目標。KR1 本例從 8 改善到 12，目標 16，若用線性改善進度估算是 (12−8)/(16−8)=50%；這不是任務完成率或未來成功機率。",
-              "決定下週只先測一個改動，例如簡化第一步說明；說清楚預期影響與怎麼核對。若目標不再重要，可明示停止並保留理由，不偷偷改原目標掩蓋落差。"
+              "記本週結果和證據：本例 12／20 人能完成，理解題全對者 14／20。",
+              "對照原本 8 人和目標 16 人，不把人數、完成比例、改善進度混用。",
+              "挑一個卡點，先試一項改動，再約核對日期；每週一次是本課練習建議，不是硬規定。"
             ]
           }
         },
@@ -456,7 +488,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<div class=\"prompt-card\"><div class=\"prompt-top\"><strong>動手練習 · 可複製</strong><button type=\"button\" class=\"copy-prompt\">複製練習內容</button></div><pre tabindex=\"0\">週檢視卡\n日期／證據：＿＿\nKR1：本週 12/20，期末目標至少 16/20\nKR2：本週 14/20，期末目標至少 17/20\n卡關原因：先記觀察，不先認定因果\n決策：保留／修改／停止\n下一輪只測：＿＿\n核對時間：＿＿</pre><span class=\"copy-status\" role=\"status\"></span></div>"
+            "html": "<div class=\"prompt-card\"><div class=\"prompt-top\"><strong>動手練習 · 可複製</strong><button type=\"button\" class=\"copy-prompt\">複製練習內容</button></div><pre tabindex=\"0\">每週十分鐘檢查卡\n本週日期：＿＿。證據位置：＿＿。\nKR1：原本 8／20 → 本週 12／20 → 期末至少 16／20。\n選用 KR2：原本 10／20 → 本週 14／20 → 期末至少 17／20。\n觀察到的卡點：＿＿。\n下週只先試：＿＿。\n怎麼確認有效：＿＿。\n下次回來看：＿＿日期。\n如果要調整或停止目標，原因是：＿＿。</pre><span class=\"copy-status\" role=\"status\"></span></div>"
           }
         },
         {
@@ -464,7 +496,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<details class=\"course-detail\"><summary>看示意與說明</summary><p>本週改了講義但數字沒變，不等於一定無效；可能樣本、題目或觀察時間不同。先看證據品質，再決定下一個最值得測的變因。</p></details>"
+            "html": "<details class=\"course-detail\"><summary>看示意與說明</summary><p>「講義已改好」是行動完成；「能自己完成的人從 8 到 12」是觀察到的結果。若講義改了而數字沒變，先核對測量條件和卡點，不急著認定一定有效或一定無效。</p></details>"
           }
         },
         {
@@ -474,7 +506,7 @@ window.__SCORMLY_COURSE__ = {
           "data": {
             "variant": "note",
             "title": "完成檢查",
-            "text": "你寫得出一項具體決策與下一次核對方式，而不是只列下週要開幾場會。"
+            "text": "你能說出本週的結果、仍不清楚的地方，以及下週先試的一個改動。"
           }
         },
         {
@@ -482,7 +514,7 @@ window.__SCORMLY_COURSE__ = {
           "type": "paragraph",
           "settings": {},
           "data": {
-            "html": "<p>這張卡是本站建議的簡化練習，不是唯一官方評分法。不要把所有人的績效壓成一個總分。</p>"
+            "html": "<p>最後再念一次：我想改善什麼？怎樣知道有改善？現在先試什麼？能回答這三句，就能開始寫自己的第一版 OKR。</p>"
           }
         },
         {

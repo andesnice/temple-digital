@@ -22,9 +22,14 @@ courses/index.html
 courses/notion-basics/course-data.js
 courses/notion-basics/handout.md
 courses/notion-basics/index.html
+courses/okr-basics/busy-or-better.svg
 courses/okr-basics/course-data.js
+courses/okr-basics/guide.css
+courses/okr-basics/guide.js
 courses/okr-basics/handout.md
 courses/okr-basics/index.html
+courses/okr-basics/okr-tree.svg
+courses/okr-basics/weekly-check.svg
 courses/para-basics/course-data.js
 courses/para-basics/handout.md
 courses/para-basics/index.html
