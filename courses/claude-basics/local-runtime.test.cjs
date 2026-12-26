@@ -7,7 +7,7 @@ const KEY = 'pangyou:claude-basics:v1';
 function boot(map = new Map(), options = {}) {
   const warning = {hidden: true};
   const context = {window: {}, URLSearchParams, location: {search: options.search || '', pathname: '/courses/claude-basics/'},
-    history: {replaceState() {}}, document: {getElementById: () => warning},
+    history: {replaceState() {}}, document: {body: {getAttribute: () => options.key || null}, getElementById: () => warning},
     localStorage: {
       getItem(key) {if (options.blocked) throw Error('blocked'); return map.get(key) || null;},
       setItem(key, value) {if (options.blocked) throw Error('blocked'); map.set(key, value);},
@@ -60,4 +60,22 @@ test('one-time reset clears only this course even after the old page flushed', (
   assert.equal(fresh.api.GetValue('cmi.entry'), 'ab-initio');
   assert.equal(fresh.api.GetValue('cmi.location'), '');
   assert.equal(map.get('other-course'), 'keep');
+});
+
+test('course keys isolate resume and reset across three new courses and Claude', () => {
+ const map = new Map();
+ for (const slug of ['claude-basics','notion-basics','okr-basics','para-basics']) {
+  const r=boot(map,{key:'pangyou:'+slug+':v1'});r.api.Initialize('');
+  r.api.SetValue('cmi.location',slug);r.api.Commit('');
+ }
+ boot(map,{key:'pangyou:notion-basics:v1',search:'?reset-course=1'});
+ for (const slug of ['claude-basics','okr-basics','para-basics']) {
+  assert.equal(boot(map,{key:'pangyou:'+slug+':v1'}).api.GetValue('cmi.location'),slug);
+ }
+ assert.equal(boot(map,{key:'pangyou:notion-basics:v1'}).api.GetValue('cmi.location'),'');
+});
+test('invalid course keys cannot replace arbitrary origin storage', () => {
+ const map = new Map([['unrelated-account','keep']]);
+ assert.throws(()=>boot(map,{key:'unrelated-account'}),/Invalid course storage key/);
+ assert.equal(map.get('unrelated-account'),'keep');
 });

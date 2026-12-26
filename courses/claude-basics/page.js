@@ -37,7 +37,7 @@
     var status = card.querySelector('.copy-status');
     try {
       await navigator.clipboard.writeText(pre.textContent);
-      status.textContent = '已複製，可以貼到你自己的 Claude 對話。';
+      status.textContent = document.body.getAttribute('data-copy-label') || '已複製，可以貼到你自己的 Claude 對話。';
     } catch (_) {
       var range = document.createRange(); range.selectNodeContents(pre);
       var selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);

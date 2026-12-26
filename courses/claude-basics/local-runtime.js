@@ -1,7 +1,8 @@
 /* A local-only reading adapter, not a server LMS or trusted assessment record. */
 (function () {
   'use strict';
-  var KEY = 'pangyou:claude-basics:v1';
+  var KEY = document.body.getAttribute('data-course-key') || 'pangyou:claude-basics:v1';
+  if (!/^pangyou:[a-z0-9-]+:v1$/.test(KEY)) throw new Error('Invalid course storage key');
   var values = Object.create(null);
   var started = false;
   var storageOK = true;

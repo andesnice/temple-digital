@@ -6,6 +6,7 @@ assets/workflow-demos.js
 cases/xuanmen-workflow/index.html
 courses/ai-basics/ai-basics-handout.md
 courses/ai-basics/index.html
+courses/catalog.css
 courses/claude-basics/THIRD-PARTY.txt
 courses/claude-basics/claude-basics-handout.md
 courses/claude-basics/course-data.js
@@ -17,6 +18,16 @@ courses/claude-basics/page.js
 courses/claude-basics/player/player.css
 courses/claude-basics/player/player.js
 courses/claude-basics/player/scorm.js
+courses/index.html
+courses/notion-basics/course-data.js
+courses/notion-basics/handout.md
+courses/notion-basics/index.html
+courses/okr-basics/course-data.js
+courses/okr-basics/handout.md
+courses/okr-basics/index.html
+courses/para-basics/course-data.js
+courses/para-basics/handout.md
+courses/para-basics/index.html
 index.html
 notes/customers-tasks-notes/index.html
 notes/idle-distill/index.html

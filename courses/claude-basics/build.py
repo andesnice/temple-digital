@@ -94,7 +94,7 @@ page = '''<!doctype html>
 <script defer src="course-data.js"></script><script defer src="local-runtime.js"></script>
 <script defer src="player/scorm.js"></script><script defer src="player/player.js"></script><script defer src="page.js"></script>
 </head><body>
-<header class="site-bar"><a class="wordmark" href="../../">鵬遊<span>／學習小站</span></a><nav aria-label="網站導覽"><a href="../../notes/">實作筆記</a><a href="../../talks/">分享會</a><button type="button" id="overview-button" hidden>課程總覽</button></nav></header>
+<header class="site-bar"><a class="wordmark" href="../../">鵬遊<span>／學習小站</span></a><nav aria-label="網站導覽"><a href="../">免費課程</a><a href="../../notes/">實作筆記</a><a href="../../talks/">分享會</a><button type="button" id="overview-button" hidden>課程總覽</button></nav></header>
 <div id="storage-warning" class="storage-warning" role="status" hidden>這個瀏覽器目前不能保存進度；仍可閱讀與練習，但重新整理後可能需要重來。</div>
 <main id="overview">
 <section class="course-hero"><div><p class="eyebrow">CLAUDE / FIRST STEPS</p><h1>Claude AI<br><em>新手入門</em></h1><p class="subtitle">不背指令，先完成一件小事。</p><p class="hero-description">從第一段對話，練到一份能交付的成果。<br>每課只有一個重點、一個操作、一個完成檢查。</p><div class="facts"><span>45 分鐘</span><span>4 個單元</span><span>免費自學</span></div><a class="primary start-learning" href="#transcript">開始第一課 <span aria-hidden="true">↗</span></a><p class="start-note">不用在本站註冊。實作時，另開自己的 Claude 帳號。</p></div><aside class="outcome"><span class="mini-label">課後帶走</span><h2>不只得到回答，<br>更知道怎麼判斷。</h2><ol><li><span>01</span> 一份清楚的任務交代</li><li><span>02</span> 一份核對過的通知</li><li><span>03</span> 一套能重用的協作方法</li></ol><div class="process"><b>交代</b><span>→</span><b>核對</b><span>→</span><b>修正</b></div></aside></section>

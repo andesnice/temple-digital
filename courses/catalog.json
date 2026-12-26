@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "notion-basics",
+    "title": "Notion 新手入門",
+    "description": "從頁面、區塊到資料庫與分享檢查，做出自己的工作小桌。",
+    "minutes": 45,
+    "lessons": 4,
+    "tag": "工具入門",
+    "generated": true
+  },
+  {
+    "slug": "claude-basics",
+    "title": "Claude AI 新手入門",
+    "description": "從第一段對話到核對、修正，練習交付一份能用的成果。",
+    "minutes": 45,
+    "lessons": 4,
+    "tag": "AI 入門"
+  },
+  {
+    "slug": "okr-basics",
+    "title": "OKR 新手入門",
+    "description": "分清目標、關鍵成果與行動，讓下一步有證據可核對。",
+    "minutes": 40,
+    "lessons": 4,
+    "tag": "目標管理",
+    "generated": true
+  },
+  {
+    "slug": "para-basics",
+    "title": "PARA 整理入門",
+    "description": "用專案、領域、資源、封存，讓資料需要時找得到。",
+    "minutes": 35,
+    "lessons": 4,
+    "tag": "知識整理",
+    "generated": true
+  },
+  {
+    "slug": "ai-basics",
+    "title": "AI 基礎實作課",
+    "description": "兩小時、六段練習，從問問題到完成一件事。",
+    "minutes": 120,
+    "lessons": 6,
+    "tag": "延伸實作"
+  }
+]
