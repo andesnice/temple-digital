@@ -27,7 +27,13 @@ def explanation(lesson):
     parts = ['<section class="okr-explanation"><h4>' + esc(v['title']) + '</h4><p>' + esc(v['text']) + '</p></section>' for v in lesson.get('story', [])]
     pic = lesson.get('image')
     if pic:
-        parts.append('<figure class="okr-figure"><img loading="lazy" src="' + esc(pic['src'], quote=True) + '" width="' + str(pic['width']) + '" height="' + str(pic['height']) + '" alt="' + esc(pic['alt'], quote=True) + '"><figcaption>' + esc(pic['caption']) + '</figcaption></figure>')
+        figure = '<figure class="okr-figure"><img loading="lazy" src="' + esc(pic['src'], quote=True) + '" width="' + str(pic['width']) + '" height="' + str(pic['height']) + '" alt="' + esc(pic['alt'], quote=True) + '"><figcaption>' + esc(pic['caption']) + '</figcaption></figure>'
+        if parts:
+            index = pic.get('beside_story', 0)
+            assert 0 <= index < len(parts)
+            parts[index] = '<div class="okr-illustrated">' + parts[index] + figure + '</div>'
+        else:
+            parts.append(figure)
     return ''.join(parts)
 
 
