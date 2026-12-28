@@ -64,7 +64,17 @@ Cloudflare 正式網域：<https://pangyou.xyz/>；原 <https://weiming-personal
 - Cloudflare 建置版前端改讀同源 `/api/public-projects`，原 GitHub Pages 仍直接讀既有公開 API。這是公開清單讀取轉接，不是在 Cloudflare 架設 n8n；不修改原 n8n workflow、CORS、Notion 範圍或公開勾選語意。
 - 部署使用 main 已授權的 Cloudflare CLI 身分，認證留在原受限 CLI home，不進 repo、不複製給專案分身。本 repo 不包含 token 或帳戶登入；執行時由操作者的合法 CLI／環境選定帳戶。
 
-手動建置與驗證（使用已安裝的官方 Wrangler）：
+### GitHub 自動部署（2026-12-28 已實測）
+
+既有 Worker 已透過 Workers Builds 連接 `andesnice/temple-digital` 的 `main`。日常流程為「修改、測試 → 推送 main → Cloudflare 自動建置、測試與發布 → 核對 pangyou.xyz」；筆電 AI 只需倉庫寫入權限，不必另持 Cloudflare 登入憑證。GitHub Pages 仍獨立保留，Pages 成功不等於 Cloudflare 成功。
+
+- Root directory：`cloudflare`
+- Build command：`python3 build.py --site-url https://pangyou.xyz && node --test worker.test.mjs`
+- Deploy command：`npx --yes wrangler@4.175.0 deploy --config wrangler.jsonc`
+- 先讀取最新 main 並保留本機修改；推送後確認該 commit 的 `Workers Builds: weiming-personal-site` 檢查成功，再核對正式站。建置失敗時先修復該次錯誤，不以舊版或手動部署掩蓋自動流程失敗。
+- Git 連線、建置指令與建置憑證由 Cloudflare Workers Builds 管理，不在 Wrangler 設定檔或 repo 中；不必把後台憑證交給筆電 AI。首次驗證提交 `5a325e3` 未改任何檔案，已自然觸發成功發布。
+
+手動建置與驗證（故障排查／已授權備援，使用已安裝的官方 Wrangler；日常不需再手動部署）：
 
 ```sh
 python3 cloudflare/build.py --site-url https://pangyou.xyz
@@ -74,4 +84,4 @@ wrangler deploy --config cloudflare/wrangler.jsonc --dry-run
 wrangler deploy --config cloudflare/wrangler.jsonc
 ```
 
-Cloudflare 目前是手動發布，不宣稱 GitHub push 會自動同步 Cloudflare；原 Pages 自動發布保持。每次發布後核對版本、全部公開檔案、手機／桌機導覽、即時清單及未公開路徑的 404。回復僅針對此獨立 Worker 的先前部署，不動原 Pages、郵件或其他應用；網域綁定與內容版本分開回復，不以舊版設定移除已授權網域。沒有前一版本時先保留原站，不自動刪資料。
+Cloudflare 日常沿上述 Git 自動發布；原 Pages 自動發布保持。每次發布後依改動範圍核對版本、公開檔案、手機／桌機導覽、即時清單及未公開路徑的 404；無內容差異的接線驗證不重跑已驗收的教材互動。回復僅針對此獨立 Worker 的先前部署，不動原 Pages、郵件或其他應用；網域綁定與內容版本分開回復，不以舊版設定移除已授權網域。沒有前一版本時先保留原站，不自動刪資料。
