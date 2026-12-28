@@ -4,16 +4,14 @@
 
 - 發布：使用者 12-28 授權。這台首次 `wrangler login`（OAuth，帳號 Andesnice@gmail.com's Account，與 Worker 既有部署同一帳號；憑證在 `%APPDATA%/xdg.config/.wrangler`，用 `npx -y wrangler@4`，本機沒全域安裝）。發布前線上版本 `930bdc1c-731e-4dfe-b10a-223aef93d18f`（要回復就退這版）；本次 **`d95235a4-6404-482b-a30f-1566f56ba397`**。dry-run 寫「Read 67 files」＝48 檔＋19 子資料夾，dist 與公開清單逐檔一致。Windows 建置因 CRLF 換行，46 個素材 hash 變了重傳（內容相同，無影響）。
 - 正式驗證（pangyou.xyz）：首頁／筆記列表／新文章／課程／分享會／styles／sitemap／robots 皆 200；新文章 canonical＝pangyou.xyz、列表 07、首頁有入口、`pre-wrap` 在線上 CSS、sitemap 有新頁；`/api/public-projects` 回公開專案（帶查詢參數回 400 是設計）；STATUS／README／MEMORY／worker.mjs／截圖皆 404；workers.dev 入口 200。線上桌機截圖 `screenshots/2026-12-28-live-article.png` 目視過。
-- Git：commit＋push main（GitHub Pages 同步更新），commit 號見 `git log`。
+- Git：commit `0e7c108` 已 push main；GitHub Pages run 52301776471 success，舊網址新文章 200。
+- 下一步：無。之後發布照 README「手動建置與驗證」，這台用 `npx -y wrangler@4` 即可（已登入）。
 
 - 來源：合併 5 則 Notion 個人筆記（進度檔只留沒做完的、交接卡寫給 AI、大工程拆小包、閒置自動整理、一件事一個對話），寫成實作教學，文末附一段可以丟給自己 AI 的指令。使用者選主題「讓 AI 不忘記進度」。
 - 改了：新增 `notes/ai-remember-progress/index.html`；`notes/index.html` 加卡片、數量 06→07；首頁筆記預覽換成新文章（拿掉最舊的 Muse，維持三張）；`sitemap.xml` 補新頁；`notes/styles.css` 加 `pre.pre-wrap`（只影響有加這個 class 的區塊）。
 - 驗證：本機 http.server 拍桌機 1280、手機 390、列表頁，目視過（手機指令區塊已會換行；第一次拍到瀏覽器快取的舊 CSS，清快取重拍）。`git diff --check` 過，站內連結目標都存在。截圖 `screenshots/2026-12-28-*.png`。
 - 12-28 晚：使用者說網站已移到 Cloudflare。本機原本落後 origin 9 個 commit（Cloudflare Worker＋`pangyou.xyz`、免費課程、分享會、客戶待辦筆記），已 stash→`pull --ff-only`→pop；首頁筆記區衝突手動合併（新文章＋客戶待辦筆記＋idle-distill，拿掉 Muse；保留上游課程、分享會區塊）；列表新文章排第一、數量 07。改前備份 `%TEMP%/ps-backup-20261228/working.patch`。
 - 已加進 `cloudflare/public-files.txt`；`build.py --site-url https://pangyou.xyz` 建出的 dist canonical 為 pangyou.xyz、sitemap 有新頁；`worker.test.mjs` pass 4／fail 0；dist 列表頁截圖目視過。
-- 線上現況（12-28 查）：`pangyou.xyz/notes/` 200、數量 06；新文章 404（還沒發布）。
-- ⚠️ 這台電腦**沒有 wrangler**（`npx --no-install` 找不到），之前的 Cloudflare 發布不是在這台做的。發布 Cloudflare 要嘛這台裝 wrangler＋`wrangler login`（使用者要在瀏覽器登入授權），要嘛回到原本發布的那台／環境。
-- 下一步：使用者點頭 → commit＋push main（GitHub Pages 自動更新）→ Cloudflare 照 README「手動建置與驗證」發布 → 線上回讀兩邊。
 
 ## 2026-12-22 把 Notion 概念思考筆記拉進實作筆記區（已發佈 3 篇）
 
