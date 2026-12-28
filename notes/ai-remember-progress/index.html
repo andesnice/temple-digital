@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>讓 AI 不忘記做到哪：進度交給檔案，不交給對話｜韋銘實作筆記</title>
+  <meta name="description" content="換對話、隔天再做、臨時關電腦，AI 都接得上進度。這篇把我實際在用的六個做法整理成一套，最後附一段可以直接丟給你自己 AI 的指令。">
+  <meta name="theme-color" content="#142b24">
+  <link rel="canonical" href="https://andesnice.github.io/temple-digital/notes/ai-remember-progress/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="韋銘｜宮廟數位化">
+  <meta property="og:title" content="讓 AI 不忘記做到哪：進度交給檔案，不交給對話｜韋銘實作筆記">
+  <meta property="og:description" content="換對話、隔天、關電腦都接得上。六個做法，加一段可以直接丟給你自己 AI 的指令。">
+  <meta property="og:url" content="https://andesnice.github.io/temple-digital/notes/ai-remember-progress/">
+  <meta property="og:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="韋銘｜宮廟數位化維護工程師，報名、對帳與工作管理">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="讓 AI 不忘記做到哪：進度交給檔案，不交給對話｜韋銘實作筆記">
+  <meta name="twitter:description" content="AI 沒有長期記憶，記憶要放在檔案裡。六個做法＋一段可複製的指令。">
+  <meta name="twitter:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<nav class="site-nav" aria-label="主要導覽"><div class="wrap nav-inner">
+  <a class="brand" href="../../" aria-label="韋銘個人網站首頁">韋<span>銘</span></a>
+  <div class="nav-links"><a class="nav-home" href="../../">個人網站</a><a href="../../#recent">近期專案</a><a href="../" aria-current="location">實作筆記</a><a class="nav-contact" href="../../#contact">聊聊需求</a></div>
+</div></nav>
+<main id="main" class="wrap">
+  <header class="article-header">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="../../">首頁</a><span aria-hidden="true">/</span><a href="../">實作筆記</a><span aria-hidden="true">/</span><span>實作教學</span></nav>
+    <div class="meta"><span class="tag">實作教學</span><time datetime="2026-12-28">2026.12.28</time><span>AI · 交接 · 工作習慣</span></div>
+    <h1>讓 AI 不忘記做到哪：<br><em>進度交給檔案，不交給對話</em></h1>
+    <p class="dek">對話被壓縮、額度用完停在一半、隔天開新對話又要從頭講一次——這些我都遇過。後來想通一件事：AI 沒有長期記憶，與其指望它記得，不如把進度寫進檔案。這篇把我現在每天在用的六個做法整理成一套，最後附一段可以直接丟給你自己 AI 的指令。</p>
+    <div class="meta"><span>韋銘</span><span>更新於 2026.12.28</span></div>
+  </header>
+  <div class="article-layout">
+    <article class="prose" aria-label="筆記正文">
+      <details class="mobile-toc"><summary>這篇會談什麼</summary><ol><li><a href="#forget">AI 會在哪三個地方「忘記」</a></li><li><a href="#idea">核心想法：記憶放檔案</a></li><li><a href="#how">我實際在用的六個做法</a></li><li><a href="#prompt">把這段丟給你的 AI</a></li><li><a href="#limit">這套的限制</a></li><li><a href="#takeaway">這次真正留下的經驗</a></li></ol></details>
+      <div class="callout"><b>先記住這一句</b><p>AI 跨對話不是「記得」，是「讀檔案」。進度寫在檔案裡，換誰接手、哪天接手都一樣接得上。</p></div>
+
+      <h2 id="forget">AI 會在哪三個地方「忘記」</h2>
+      <ul>
+        <li><strong>對話太長被壓縮。</strong>系統會把前面的對話濃縮成摘要，細節和我當初的決定常常就不見了。</li>
+        <li><strong>做到一半被打斷。</strong>有一次我把一個功能整晚交給同一個 AI 做，它連跑三個小時、兩百多步，凌晨兩點半撞到用量上限停在一半。隔天早上我第一句話是：「還沒做完？？」——而且不知道它到底做到哪。</li>
+        <li><strong>隔天開新對話。</strong>新對話什麼都不知道，我得把來龍去脈再講一次，講漏了它就照自己的猜測做。</li>
+      </ul>
+      <p>三種情況的根源都一樣：<b>進度只存在對話裡。</b>對話一斷，進度就跟著斷。</p>
+
+      <h2 id="idea">核心想法：記憶放檔案</h2>
+      <p>所以我的做法是：每個專案資料夾放一份<b>進度檔</b>（我取名 <code>STATUS.md</code>），當成給下一個 AI 的交接卡。新對話開工第一件事就是讀它，不用翻舊對話、也不用我重講。</p>
+      <p>這個想法很簡單，難的是讓它長期好用。下面六個做法，每一個都是我踩過坑才補上的。</p>
+
+      <h2 id="how">我實際在用的六個做法</h2>
+
+      <h3>① 進度檔寫給「下一個 AI」看</h3>
+      <p>固定四段：<b>目標與範圍</b>、<b>已確認的決定</b>（附我當時的原話）、<b>還沒做完／還沒驗證</b>、<b>下一步第一個動作</b>。最後一段最重要——新對話讀完，馬上知道要從哪裡動手。</p>
+
+      <h3>② 只留沒做完的，做完的搬去歷史檔</h3>
+      <p>進度檔會越寫越胖。我有一份進度檔長到六萬多字，大半是做完的舊紀錄，AI 每次開工整份讀進去，對話很快又被壓縮。我當時說：「應該把舊紀錄移掉，沒做完的放在 status。」</p>
+      <p>整理之後從六萬多字降到一萬兩千字左右。做完的舊紀錄<b>原文搬到同資料夾的 <code>STATUS_歷史.md</code></b>，不刪，要查才讀。</p>
+
+      <h3>③ 大工程拆小包，每包做完記一行</h3>
+      <p>前面那個「整晚做到撞上限」的教訓讓我定了規則：大工程開工第一步就在進度檔寫好「小包計畫」，一包只做一件事；<b>每寫完一個檔、跑完一次測試，就在進度檔記一行。</b>我當時的想法是：「如果我要臨時關電腦呢，要先紀錄吧。」</p>
+      <p>這樣不管什麼時候被打斷，進度檔都停在最後完成的那一步，下次從下一包接著做。</p>
+
+      <h3>④ 不靠 AI「記得收尾」</h3>
+      <p>一開始我規定 AI 每次收尾要寫回進度檔，結果額度用光、對話中斷時就漏了。所以我做了一個小工具：<b>對話閒置五分鐘或關掉視窗，背景自動整理這段對話、追加到進度檔。</b>詳細設計在另一篇 <a href="../idle-distill/">idle-distill：讓對話閒置，自己把進度寫回去</a>。</p>
+      <p>重點不是工具本身，而是觀念：<b>重要的事不要靠 AI 自律，要讓它自動發生。</b></p>
+
+      <h3>⑤ 一件事一個對話，收尾給一句「開場白」</h3>
+      <p>對話越長，AI 每一步都要把前面整段重讀一次，越來越貴（另一篇 <a href="../new-chat-per-task/">一件事，開一個新對話</a> 有算給你看）。所以一件事做完，我就開新對話。</p>
+      <p>為了接得順，AI 收尾時會給我一句可以直接貼到新對話的話，格式固定：</p>
+      <pre class="pre-wrap"><code>接續 &lt;專案名稱&gt;，讀 &lt;專案資料夾&gt; 的 STATUS.md 進度段，接著做下一包</code></pre>
+      <p>新對話收到這句，就先讀進度檔再動手，不會重問規格。這篇文章本身，就是我用這樣一句話開新對話後接著做出來的。</p>
+
+      <h3>⑥ 給自己看的，只留一行</h3>
+      <p>進度檔是寫給 AI 的，細節很多。我自己沒開電腦時，只想用手機看一眼「做到哪」。所以我在專案管理表（我用 Notion）每個專案留一欄，固定一行三件事：</p>
+      <pre class="pre-wrap"><code>12/28 文章初稿完成、還沒上線｜部分能用｜等我確認</code></pre>
+      <p>我的原話是：「給我看的大概只要知道目前這個專案做到哪裡。」同一件事要給 AI 看、又要給自己看時，先問「誰要看、在哪裡看、只需要知道什麼」。</p>
+
+      <h2 id="prompt">把這段丟給你的 AI</h2>
+      <p>下面這段可以整段複製，貼給你自己的 AI（放進它的專案規則、自訂指令，或新對話的第一句都可以）。資料夾名稱、格式照你的習慣改。</p>
+      <pre class="pre-wrap"><code>請照下面的方式跟我合作，目的是：換對話、隔天再做、或我臨時關電腦，你都接得上進度。
+
+1. 每個專案資料夾放一份進度檔 STATUS.md，寫給「下一個接手的 AI」看，固定四段：
+   - 目標與範圍（一兩句）
+   - 已確認（我拍板的決定，盡量附我的原話）
+   - 還沒做完／還沒驗證
+   - 下一步第一個動作
+2. 開工先讀 STATUS.md 再動手；裡面寫過的規格不要再問我一次。
+3. STATUS.md 只留「現在為真、會影響接下來」的事。做完的舊紀錄，
+   原文搬到同資料夾的 STATUS_歷史.md，不要刪。
+4. 大工程先在 STATUS.md 寫「小包計畫」，一包只做一件事。
+   每寫完一個檔、跑完一次測試，就在 STATUS.md 記一行。我隨時可能關電腦。
+5. 改完但沒有實際跑過的，標「未驗證」，不要寫成已完成。
+6. 一件事做完，提醒我開新對話，並給我一句可以直接貼過去的開場白：
+   「接續 &lt;專案&gt;，讀 &lt;資料夾&gt; 的 STATUS.md 進度段，接著做下一包」
+   如果這個對話已經被自動壓縮過，做完手上這段也提醒我一次。
+7. 給我看的進度另外寫一行就好：「MM/DD 做到哪｜能不能用｜等不等我」。</code></pre>
+      <div class="callout"><b>你的 AI 不能直接讀寫檔案怎麼辦</b><p>例如網頁版的聊天 AI。把第 1、3、4 點改成「每次收尾，把 STATUS.md 的完整內容整段給我」，你自己存成一個檔；下次開新對話時，先把那段貼上再講要做什麼。效果一樣，只是存檔這一步換你做。</p></div>
+
+      <h2 id="limit">這套的限制</h2>
+      <ul>
+        <li><strong>AI 還是會漏寫。</strong>規則寫得再清楚，它也可能忘記照做——這就是我後來加了「閒置自動整理」的原因。如果你沒有這種工具，收工前自己問一句「進度檔寫到最新了嗎？」。</li>
+        <li><strong>進度檔會再變胖。</strong>第 3 點要定期做，不是做一次就好。</li>
+        <li><strong>交接卡只能交接寫下來的東西。</strong>我當下的感覺、沒說出口的顧慮，它不會知道。重要的決定要講出來，讓它記進「已確認」那段。</li>
+      </ul>
+
+      <div class="takeaway"><h2 id="takeaway">這次真正留下的經驗</h2><p>以前我把 AI 當成一個會記事的同事，所以每次它忘記我都很挫折。後來換個角度：它更像每天換一個新來的同事，能力很好、但什麼都不記得。</p><p><strong>那就把交接做好：進度寫進檔案、做一包記一行、重要的事讓它自動發生。不管換哪個 AI、哪天接手，讀完交接卡就能接著做。</strong></p></div>
+      <p class="source-note">本文整理自我自己用 Claude Code、Codex 等 AI 工具做專案的日常做法，字數與步數為當時的概況。各家工具的記憶、壓縮與檔案存取方式不同，實際請以你使用的工具說明為準。</p>
+      <div class="article-bottom"><a href="../">← 所有實作筆記</a><a href="../../">韋銘個人網站 ↗</a></div>
+    </article>
+    <aside class="toc" aria-label="文章目錄"><h2>ON THIS PAGE</h2><ol><li><a href="#forget">三個忘記的地方</a></li><li><a href="#idea">記憶放檔案</a></li><li><a href="#how">六個做法</a></li><li><a href="#prompt">丟給你的 AI</a></li><li><a href="#limit">限制</a></li><li><a href="#takeaway">真正留下的經驗</a></li></ol></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 韋銘 / 實作筆記</span><a href="../">回到筆記列表 ↗</a></div></footer>
+</body>
+</html>

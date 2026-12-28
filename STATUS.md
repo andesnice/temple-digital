@@ -1,5 +1,20 @@
 # 個人網站 — 目前狀態
 
+## 2026-12-28 新文章「讓 AI 不忘記做到哪」（✅ 已發布 Cloudflare＋GitHub）
+
+- 發布：使用者 12-28 授權。這台首次 `wrangler login`（OAuth，帳號 Andesnice@gmail.com's Account，與 Worker 既有部署同一帳號；憑證在 `%APPDATA%/xdg.config/.wrangler`，用 `npx -y wrangler@4`，本機沒全域安裝）。發布前線上版本 `930bdc1c-731e-4dfe-b10a-223aef93d18f`（要回復就退這版）；本次 **`d95235a4-6404-482b-a30f-1566f56ba397`**。dry-run 寫「Read 67 files」＝48 檔＋19 子資料夾，dist 與公開清單逐檔一致。Windows 建置因 CRLF 換行，46 個素材 hash 變了重傳（內容相同，無影響）。
+- 正式驗證（pangyou.xyz）：首頁／筆記列表／新文章／課程／分享會／styles／sitemap／robots 皆 200；新文章 canonical＝pangyou.xyz、列表 07、首頁有入口、`pre-wrap` 在線上 CSS、sitemap 有新頁；`/api/public-projects` 回公開專案（帶查詢參數回 400 是設計）；STATUS／README／MEMORY／worker.mjs／截圖皆 404；workers.dev 入口 200。線上桌機截圖 `screenshots/2026-12-28-live-article.png` 目視過。
+- Git：commit＋push main（GitHub Pages 同步更新），commit 號見 `git log`。
+
+- 來源：合併 5 則 Notion 個人筆記（進度檔只留沒做完的、交接卡寫給 AI、大工程拆小包、閒置自動整理、一件事一個對話），寫成實作教學，文末附一段可以丟給自己 AI 的指令。使用者選主題「讓 AI 不忘記進度」。
+- 改了：新增 `notes/ai-remember-progress/index.html`；`notes/index.html` 加卡片、數量 06→07；首頁筆記預覽換成新文章（拿掉最舊的 Muse，維持三張）；`sitemap.xml` 補新頁；`notes/styles.css` 加 `pre.pre-wrap`（只影響有加這個 class 的區塊）。
+- 驗證：本機 http.server 拍桌機 1280、手機 390、列表頁，目視過（手機指令區塊已會換行；第一次拍到瀏覽器快取的舊 CSS，清快取重拍）。`git diff --check` 過，站內連結目標都存在。截圖 `screenshots/2026-12-28-*.png`。
+- 12-28 晚：使用者說網站已移到 Cloudflare。本機原本落後 origin 9 個 commit（Cloudflare Worker＋`pangyou.xyz`、免費課程、分享會、客戶待辦筆記），已 stash→`pull --ff-only`→pop；首頁筆記區衝突手動合併（新文章＋客戶待辦筆記＋idle-distill，拿掉 Muse；保留上游課程、分享會區塊）；列表新文章排第一、數量 07。改前備份 `%TEMP%/ps-backup-20261228/working.patch`。
+- 已加進 `cloudflare/public-files.txt`；`build.py --site-url https://pangyou.xyz` 建出的 dist canonical 為 pangyou.xyz、sitemap 有新頁；`worker.test.mjs` pass 4／fail 0；dist 列表頁截圖目視過。
+- 線上現況（12-28 查）：`pangyou.xyz/notes/` 200、數量 06；新文章 404（還沒發布）。
+- ⚠️ 這台電腦**沒有 wrangler**（`npx --no-install` 找不到），之前的 Cloudflare 發布不是在這台做的。發布 Cloudflare 要嘛這台裝 wrangler＋`wrangler login`（使用者要在瀏覽器登入授權），要嘛回到原本發布的那台／環境。
+- 下一步：使用者點頭 → commit＋push main（GitHub Pages 自動更新）→ Cloudflare 照 README「手動建置與驗證」發布 → 線上回讀兩邊。
+
 ## 2026-12-22 把 Notion 概念思考筆記拉進實作筆記區（已發佈 3 篇）
 
 - 決策：使用者要把 Notion「個人筆記」裡「概念思考」類型的筆記拉進網站實作筆記區。做法選「靜態·精選改寫」（逐篇讀、篩內部細節、改成對外公開稿），不走勾選自動同步（原文上線會略過隱私篩選關）。使用者拍板「1.可以發 2.按照你的建議做」。
@@ -28,46 +43,6 @@
 - 下一步：本次要求已完成；後續依本人交辦補公開稿，不自動鏡像私人筆記或擴充網站後端。
 
 
-## 2026-11-29 取消勾選仍顯示的快取修正
-
-- 根因：n8n 公開清單回應設了 `Cache-Control: public, max-age=300`，瀏覽器最多可沿用五分鐘舊清單；Notion 與 n8n 即時查詢本身已排除取消勾選的專案。
-- 已將 n8n 回應改為 `no-store`、網站 `fetch` 設為 `cache: 'no-store'`。用「韋銘個人網站」測試勾選時 API 有該筆，取消勾選後下一次查詢即為零；測試後維持未勾選。
-- 修正提交 `53f3baa` 已發布，正式網站 HTTP 200 且 HTML 含 `cache: 'no-store'`；正式 API 回應 `Cache-Control: no-store`。
-
-## 2026-11-29 既有六專案改由 Notion 控制
-
-- Notion「專案」資料庫已為原網站六項近期專案勾選「發布在個人網頁」，填入原公開介紹與驗收狀態；六筆「網站連結」均留空。
-- n8n 正式 API 回讀六筆，連結皆為空。網站移除這六張固定卡片，改由 Notion 清單在同一專案區顯示，避免重複；取消勾選後該專案會從網站消失。
-- 內容提交 `6772365` 已發布；正式網站 HTTP 200。Chrome 實際回讀六張卡、零個專案連結、僅一個專案格線；桌機三欄、窄版單欄，未見橫向溢出。
-
-## 2026-11-18 加入個人 AI 助理「龍蝦」與新手安裝包
-
-- 「工具與實驗」區新增「個人 AI 助理『龍蝦』與新手安裝包」說明與連結，連到公開倉庫 <https://github.com/andesnice/personal-lobster-kit>（安裝包 v5.1，Windows／Mac／Linux，Docker 優先，不含金鑰與私人資料）。
-- 文案界線：只說明用途與公開狀態；明講實機安裝與首次 AI 回覆需使用者本人驗收，不宣稱已有人完成安裝。未公開自己的助理設定、頻道、客戶或內部流程。
-- 驗證：頁內連結與 ID 檢查、`git diff --check`。發布後檢查如下。
-
-- 發布驗證：內容提交 `5f10fae` 已推送 main；[GitHub Pages 部署工作 44267635234](https://github.com/andesnice/temple-digital/actions/runs/44267635234) 為 `completed / success`。正式網址 HTTP 200，HTML 與本機逐字相同（統一換行後），含安裝包連結；安裝包倉庫公開頁 HTTP 200。
-- 未驗證：新區塊在桌機／手機實際畫面的目視檢查（本輪瀏覽器只取得縮小的整頁截圖，看不清細節，未做橫向溢出量測）；沿用既有 .lab-highlight 與 .notion-link 樣式，未新增 CSS，風險低。
-## 2026-11-29 Notion 專案同步與 LINE 聯絡
-
-- Notion「專案」資料庫新增「發布在個人網頁」勾選欄，以及「網站摘要」「網站連結」。
-- n8n 流程 `NdKu11wzSJx81ars` 已啟用，公開 GET `/webhook/personal-site-projects-v1`；僅輸出勾選專案的標題、摘要、連結及專案類型。流程設定備份在 `workflows/notion-projects-public.json`。
-- 實測勾選「韋銘個人網站」時公開 API 回傳該筆；取消勾選後回傳空清單。測試用摘要與連結已清除；目前未指定任何正式公開專案。
-- 個人網站「近期專案」下新增自動清單，聯絡區新增 LINE ID `andesnice`。
-- 網站內容提交 `66a5405` 已發布；正式網址 HTTP 200，實際瀏覽器回讀顯示空清單提示與 LINE 入口，原有「龍蝦新手安裝包」連結仍在。n8n 執行紀錄 `129862` 為 success，正式 API 回應 HTTP 200 且 CORS 限定網站網域。
-
-## 2026-11-17 森林風格更新
-
-- 網站改用深松綠、苔綠、霧白配色；首頁加入柔和林間光影，深色區塊與卡片配色同步調整。
-- 桌機與手機首頁截圖：`screenshots/2026-11-17-forest-desktop.png`、`screenshots/2026-11-17-forest-mobile.png`；`git diff --check` 通過。
-
-## 2026-11-17 工具分享更新
-
-- 「工具與實驗」區新增「通用活動報名表產生器」入口，連到使用者提供的 Google Apps Script 公開網址。
-- 已確認目標網址回應 HTTP 200，頁面標題為「通用活動報名表產生器」；網站連結與 `git diff --check` 已檢查。
-
-最後更新：2026-10-12。
-
 ## 目前版本
 
 - **2026-10-12 新版已正式發布，GitHub Pages 部署成功，正式網站已回讀及檢查桌機／手機畫面。**
@@ -94,35 +69,9 @@
 
 以上為專案既有證據核對，**本輪沒有重新驗收各作品的正式後端或操作私人系統**。網站本身的本機畫面另有本輪實測。
 
-## 2026-10-11 網站驗證
-
-- Headless Chrome 實際載入本機 HTTP 頁面：320、390、768、1024、1440 CSS px 五種寬度全部 HTTP 200，`scrollWidth` 均等於視窗寬度。
-- 六張近期卡片完整；手機一欄、平板兩欄、桌機三欄。頁內連結均有目標、無重複 ID、無頁面 JavaScript 例外。
-- 桌機全頁與近期區塊、手機近期區塊已目視檢查；截圖在 `screenshots/2026-10-11-{desktop,mobile}-{recent,full}.png`。區塊長截圖拍攝時暫時隱藏導覽，避免 sticky 導覽被截在卡片中央；全頁截圖保留正式導覽。
-- `git diff --check` 通過。驗證腳本與 Playwright 套件放系統暫存目錄，不新增網站依賴。
-- 內部 Notion 專案日誌與桌機／手機截圖已寫入並回讀，內容驗證任務已完成。
-
-## 2026-10-12 正式發布驗證
-
-- 使用者明確核可「直接發布上去」，已推送既有 `origin/main`，沒有變更網站網址或託管方式。
-- 內容提交：`aa5cd49e7743495ccb27d6f4b366e6bac96aea5b`；[GitHub Pages 部署工作 38186774322](https://github.com/andesnice/temple-digital/actions/runs/38186774322) 為 `completed / success`。
-- 正式網址：<https://andesnice.github.io/temple-digital/>。以真實 Chrome 在 1440px 桌機及 390px 手機寬度載入，兩次 HTTP 200，HTML 逐字比對與本機相同（統一換行後 SHA-256：`9590d7042028e35b4b4767f8e667ffd21238775464b60080e5a89e54d50ccbcf`）。
-- 六張近期專案卡片存在；無橫向溢出、無失效頁內連結、無頁面 JavaScript 例外。
-- 正式畫面截圖：`screenshots/2026-10-12-live-desktop-top.png`、`screenshots/2026-10-12-live-mobile-top.png`、`screenshots/2026-10-12-live-desktop-recent.png`、`screenshots/2026-10-12-live-mobile-recent.png`。首頁與桌機近期區塊已目視檢查。區塊長截圖暫時隱藏 sticky 導覽，首頁截圖保留導覽。
-- 本輪發布的是作品介紹網站；各作品既有待驗事項仍保留，不代表另行部署或驗收作品後端。
-
 ## 下一步
 
 1. LINE 記帳、關懷系統等專案有新的驗收／部署證據時，再更新對應狀態。
-
-## 2026-09-28 已發布版本紀錄
-
-- 首頁已從 2026-07 的能力介紹版，改為成果證據型版本。
-- 主軸為「從報名、對帳到信眾關懷」，並以玄門真宗呈現完整工作路徑。
-- 已加入跨活動每日關帳、財務稽核、報名表產生器與信眾關懷系統。
-- 信眾關懷系統標示為「準備上線」，沒有宣稱已完成對外部署。
-- 服務方案已依 2026-08-13 商業決策，改為買斷建置＋三個月保固，不再主推月租三級方案。
-- 技術架構改用不綁特定專案的白話描述，避免把「讀砍寫留」誤套到玄門既有系統。
 
 ## 驗證
 
@@ -133,7 +82,13 @@
 - 2026-09-28 已推送 GitHub `main`，改版提交為 `1f44b67`；GitHub Pages 部署工作 `36374988857` 完成且結果為 `success`。
 - 正式網址 `https://andesnice.github.io/temple-digital/` 回 HTTP 200；已回讀確認新版標題、買斷建置、關懷系統「準備上線」及介面示意標示均已生效，並完成正式頁面截圖檢查。
 
-## 2026-09-28 後續建議
+## 🤖 自動整理紀錄（對話閒置 5 分鐘自動寫入，未經人工複核）
 
-1. 後續若取得不含個資的真實系統畫面，可逐步取代首頁的介面示意圖。
+> 由 idle-distill skill 的 hook 自動寫入的 AI 摘要；跟上面正文或程式碼現況衝突時，以正文與現況為準。
 
+### 2026-12-24 18:24 自動整理（對話 e4856abf）
+- 確認個人網站已在 GitHub（遠端 `andesnice/temple-digital`），本機分支最新提交 `f5de6dd` 與 `origin/main` 一致，沒有未推的提交。
+- 主資料夾 `D:/temples/personal-site` 的 main 原本落後 12 個提交（首頁還是 11/29 舊設計），已先 fetch 再 fast-forward 到 `origin/main`（23 個檔案更新，含 AI 課程頁、5 篇實作筆記頁、玄門案例頁、截圖）。更新後本機與遠端差距 0／0。
+- 更新前主資料夾 `STATUS.md` 有一段未提交的 idle-distill 自動整理紀錄，遠端沒有。已另存成 `STATUS.local-backup-20261224.md`（未追蹤檔，不會推上 GitHub），再還原 `STATUS.md` 做更新。使用者說「當記錄好了」，所以這個備份檔保留、不刪。
+- 使用者回報「實作筆記看不到頁面」。原因是直接雙擊開本機檔案（`file://`），`notes/xxx/` 這種資料夾式網址不會自動找 `index.html`。線上版三個筆記頁實測 HTTP 200，網站沒壞。要在本機預覽得用本機伺服器，使用者還沒要求。
+- 這輪沒有推任何東西到 GitHub，線上網站沒有變動。
