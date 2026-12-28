@@ -5,7 +5,8 @@
 - 發布：使用者 12-28 授權。這台首次 `wrangler login`（OAuth，帳號 Andesnice@gmail.com's Account，與 Worker 既有部署同一帳號；憑證在 `%APPDATA%/xdg.config/.wrangler`，用 `npx -y wrangler@4`，本機沒全域安裝）。發布前線上版本 `930bdc1c-731e-4dfe-b10a-223aef93d18f`（要回復就退這版）；本次 **`d95235a4-6404-482b-a30f-1566f56ba397`**。dry-run 寫「Read 67 files」＝48 檔＋19 子資料夾，dist 與公開清單逐檔一致。Windows 建置因 CRLF 換行，46 個素材 hash 變了重傳（內容相同，無影響）。
 - 正式驗證（pangyou.xyz）：首頁／筆記列表／新文章／課程／分享會／styles／sitemap／robots 皆 200；新文章 canonical＝pangyou.xyz、列表 07、首頁有入口、`pre-wrap` 在線上 CSS、sitemap 有新頁；`/api/public-projects` 回公開專案（帶查詢參數回 400 是設計）；STATUS／README／MEMORY／worker.mjs／截圖皆 404；workers.dev 入口 200。線上桌機截圖 `screenshots/2026-12-28-live-article.png` 目視過。
 - Git：commit `0e7c108` 已 push main；GitHub Pages run 52301776471 success，舊網址新文章 200。
-- 下一步：無。之後發布照 README「手動建置與驗證」，這台用 `npx -y wrangler@4` 即可（已登入）。
+- 下一步：無。
+- 🔴 12-28 21:31 起改成 **GitHub 自動部署**（Cloudflare Workers Builds 連 `main`，玄靈 `5a325e3`／`7d0b92f` 實測兩次成功，Cloudflare 版本 `a8ded140`→`7918e3e0`）：日常＝改、測 → push main → 自動更新 pangyou.xyz；推完確認該 commit 的 `Workers Builds: weiming-personal-site` 檢查成功再看正式站。流程正本在 README「GitHub 自動部署」。手動 `wrangler deploy` 只當故障備援（這台的 wrangler 登入狀態看 `npx -y wrangler@4 whoami`）。
 
 - 來源：合併 5 則 Notion 個人筆記（進度檔只留沒做完的、交接卡寫給 AI、大工程拆小包、閒置自動整理、一件事一個對話），寫成實作教學，文末附一段可以丟給自己 AI 的指令。使用者選主題「讓 AI 不忘記進度」。
 - 改了：新增 `notes/ai-remember-progress/index.html`；`notes/index.html` 加卡片、數量 06→07；首頁筆記預覽換成新文章（拿掉最舊的 Muse，維持三張）；`sitemap.xml` 補新頁；`notes/styles.css` 加 `pre.pre-wrap`（只影響有加這個 class 的區塊）。
