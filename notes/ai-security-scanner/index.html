@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Security Scanner：先看查了什麼，再看找到什麼｜韋銘實作筆記</title>
+  <meta name="description" content="閱讀 AI Security Scanner 的介紹、文件與部分原始碼，白話說明它如何整合檢查報告、區分漏洞與盤點、標出沒測完的地方，以及為什麼修正後還要複查。本文不是安裝實測或安全保證。">
+  <meta name="theme-color" content="#142b24">
+  <link rel="canonical" href="https://andesnice.github.io/temple-digital/notes/ai-security-scanner/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="韋銘｜宮廟數位化">
+  <meta property="og:title" content="AI Security Scanner：先看查了什麼，再看找到什麼｜韋銘實作筆記">
+  <meta property="og:description" content="閱讀 AI Security Scanner 的介紹、文件與部分原始碼，白話說明它如何整合檢查報告、區分漏洞與盤點、標出沒測完的地方，以及為什麼修正後還要複查。本文不是安裝實測或安全保證。">
+  <meta property="og:url" content="https://andesnice.github.io/temple-digital/notes/ai-security-scanner/">
+  <meta property="og:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="韋銘｜宮廟數位化維護工程師，報名、對帳與工作管理">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Security Scanner：先看查了什麼，再看找到什麼｜韋銘實作筆記">
+  <meta name="twitter:description" content="閱讀 AI Security Scanner 的介紹、文件與部分原始碼，白話說明它如何整合檢查報告、區分漏洞與盤點、標出沒測完的地方，以及為什麼修正後還要複查。本文不是安裝實測或安全保證。">
+  <meta name="twitter:image" content="https://andesnice.github.io/temple-digital/assets/share-card.png">
+  <link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="article.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<nav class="site-nav" aria-label="主要導覽"><div class="wrap nav-inner">
+  <a class="brand" href="../../" aria-label="韋銘個人網站首頁">韋<span>銘</span></a>
+  <div class="nav-links"><a class="nav-home" href="../../">個人網站</a><a href="../../#recent">近期專案</a><a href="../" aria-current="location">實作筆記</a><a class="nav-contact" href="../../#contact">聊聊需求</a></div>
+</div></nav>
+<main id="main" class="wrap">
+  <header class="article-header">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="../../">首頁</a><span aria-hidden="true">/</span><a href="../">實作筆記</a><span aria-hidden="true">/</span><span>工具心得</span></nav>
+    <div class="meta"><span class="tag">工具心得</span><time datetime="2026-12-30">2026.12.30</time><span>資安 · 工具閱讀 · 報告判讀</span></div>
+    <h1>AI Security Scanner：<br><em>先看查了什麼，再看找到什麼</em></h1>
+    <p class="dek">掃描跑完、報告沒有紅字，就能說系統安全嗎？這篇沿著公開介紹走進原專案，看看它如何整理不同工具的結果，以及為什麼「哪些沒查完」和「找到幾個問題」一樣重要。</p>
+    <div class="meta"><span>韋銘</span><span>更新於 2026.12.30</span></div>
+  </header>
+  <div class="article-layout">
+    <article class="prose" aria-label="筆記正文"><details class="mobile-toc"><summary>這篇會談什麼</summary><ol><li><a href="#what">這套工具在幫什麼忙</a></li><li><a href="#coverage">沒發現問題，和沒查完不同</a></li><li><a href="#inventory">清單不等於漏洞數</a></li><li><a href="#compare">修好了，還要再看一次</a></li><li><a href="#start">想試用時，從哪裡開始</a></li><li><a href="#sharing">本機優先，不等於全程離線</a></li><li><a href="#reading">我實際核對了哪些內容</a></li><li><a href="#takeaway">我會怎麼看這份報告</a></li><li><a href="#sources">來源與延伸閱讀</a></li></ol></details>
+<div class="callout"><b>先記住這一句</b><p>一份有用的資安報告，不只要說「找到什麼問題」，也要讓你知道「到底查過哪些地方，哪些還沒有答案」。</p></div>
+<p>用 AI 做出網站或小工具，功能看起來能動了，下一個問題通常是：裡面有沒有留下密碼？用了哪些套件？設定有沒有疏漏？如果客戶再問「都檢查過了嗎」，光回答「我跑過掃描」其實還不夠。</p>
+<p>這次從自由工坊的介紹頁，往 <strong>TED-H-com 的公開專案 AI Security Scanner</strong> 看進去。我最在意的不是它整合了多少工具，而是它願不願意把「沒查到、沒做完、還不確定」也交代清楚。</p>
+<p class="review-scope"><strong>這篇的範圍：</strong>我閱讀了介紹頁、專案文件與部分核心程式碼，沒有安裝執行掃描器，也沒有掃描網站、公司系統或雲端帳號。以下是工具閱讀筆記，不是本人的掃描實測，也不是對偵測準確率的背書。</p>
+
+<h2 id="what">這套工具在幫什麼忙？</h2>
+<p>可以把它想成一個<strong>整理檢查結果的工作台</strong>：你先選要檢查的專案、網站或支援的系統，它依對象安排適用的工具，再把不同格式的結果整理成報告。不是每個對象都會跑全部工具，也不是 AI 看一眼就知道所有漏洞。</p>
+<p>查閱當日的專案文件說明，它整合了 25 個開源工具。每個工具有自己的用途，工作台負責把發現連回來源、保留證據，並整理接下來可以怎麼處理。例如：</p>
+<ul>
+<li><strong>找疑似外洩的金鑰：</strong>Gitleaks、TruffleHog 檢查目前檔案中可能留下的憑證。找到疑似金鑰，不表示已證實它仍可使用。</li>
+<li><strong>看程式或部署設定：</strong>Semgrep 看有風險的程式寫法，Checkov、KICS 看支援的部署設定檔。看過設定檔，不等於查過線上實際環境。</li>
+<li><strong>對照已知漏洞：</strong>Trivy、Grype 比對認得出的套件與漏洞資料；能找到什麼，受檔案格式、規則與資料庫版本影響。</li>
+<li><strong>做軟體盤點：</strong>Syft 列出有哪些軟體元件。它回答「裝了什麼」，不是直接判定「有幾個漏洞」。</li>
+<li><strong>檢查核准的網站：</strong>Nuclei 與選用的 ZAP 檢查各有明確範圍。這套程式裡的執行方式，不等於上游工具的所有能力都會開啟。</li>
+</ul>
+<figure class="reader-map"><ol class="review-flow"><li><span>01</span><b>選對象</b><small>要檢查哪個專案或系統？</small></li><li><span>02</span><b>看範圍</b><small>哪些檢查適用、是否完成？</small></li><li><span>03</span><b>讀證據</b><small>誰發現、影響哪裡？</small></li><li><span>04</span><b>修完複查</b><small>用可比較的條件再確認。</small></li></ol><figcaption>本文整理的判讀順序，不是工具的實際掃描畫面。先確認範圍，再談結果。</figcaption></figure>
+
+<h2 id="coverage">「沒有發現問題」和「根本沒查完」，差很多</h2>
+<p>假設公司有網站、身分系統和檔案服務。這次成功檢查了網站，卻因登入失效沒有查到身分系統；檔案服務也還沒設定。即使已完成的部分沒有紅字，你還是不能把整家公司都填成「檢查通過」。<strong>這是說明用的虛構例子，不是這套工具替我查出的結果。</strong></p>
+<p>依專案的報告說明，可以先分清下面四種情況：</p>
+<dl class="review-states"><div><dt>有發現問題</dt><dd>要回到受影響對象、原始工具、規則與證據，判斷怎麼處理。</dd></div><div><dt>檢查完成，沒有發現問題</dt><dd>只代表這次完成的檢查沒找到，不代表所有可能風險都排除了。</dd></div><div><dt>部分沒完成或失敗</dt><dd>已有的結果仍可參考，但缺的部分需要補資料、處理原因或再檢查。</dd></div><div><dt>未測試</dt><dd>還沒有完成適用的安全檢查，不能拿來當作通過的證據。</dd></div></dl>
+<p>我特別去看了原始碼裡的涵蓋範圍計算。它不是用「找到幾個問題」來證明檢查完成，而是依來源連線、資產、核准範圍、適用的執行計畫與執行狀態來判斷。這個設計方向，比只在首頁放一個漂亮總分更值得注意。</p>
+<p>「有連線」「列出系統清單」也不能直接當成「已經完成安全檢查」。看到缺口時，下一步應該是確認漏在哪裡，而不是把未測試的格子當成零風險。</p>
+
+<h2 id="inventory">盤點清單、原始發現、整理後的問題，不是同一個數字</h2>
+<p>第一次看報告，很容易被一大串數字嚇到。例如列出了很多套件、很多服務，不代表那些東西每一個都有漏洞。<strong>盤點是在列出現況，漏洞發現則需要相應的檢查與證據。</strong></p>
+<p>不同工具也可能指向同一個問題。這套專案的問題分組程式保留了各筆發現的識別與來源，報告呈現的「一個問題」有可能連著多筆原始證據。不能只看整併後的數量，就以為其他紀錄被丟掉了。</p>
+<div class="callout caution"><b>範例報告的數字，不是效能成績</b><p>官方 v0.9.1 範例把 62 筆原始發現整理成 54 個問題，另列 42 筆盤點紀錄。範例說明明載：25 個 adapter 都用模擬資料，沒有連線到真實目標。這些數字適合拿來認識報告長相，不能當成它在你專案上的偵測成績。</p></div>
+<p>介紹頁還有其他版本的畫面與另一份修正示範，所以閱讀時要連同版本、資料來源一起看，不要把不同範例的數字拼成一次掃描。</p>
+
+<h2 id="compare">同事說修好了，還要再看一次</h2>
+<p>報告交出去，不代表事情結束。真正有用的流程是：把問題交給負責的人，修正後在可比較的條件下再檢查，分清<strong>還存在、新發現、已解決，以及這次無法比較</strong>的項目。</p>
+<p>作者另有一個標示為實測的修正前後示範：原先 13 個問題，6 個沒有再出現，7 個仍存在，另有 1 個新發現，所以新一輪共 8 個。這和「13 減 8，所以只修好 5 個」不是同一件事。<strong>這是作者提供的示範，不是我這次跑出來的實測。</strong></p>
+<p>更重要的是：如果某項檢查這次沒跑完，或對象與規則改了，不能只因為那筆問題沒有出現在畫面上，就直接寫成已修復。專案文件也說明，無法比較的部分會另行標示。</p>
+<p>對日常維護來說，我會把報告當成一張能追蹤的工作單：問題在哪裡、由誰處理、什麼時候再查、用什麼證據確認。它會提供建議，但不會自動替你修改系統。</p>
+
+<h2 id="start">如果想試用，我會先從一個小專案開始</h2>
+<p>查閱當日的 README 把 <strong>Claude Code／Codex 的 AI 助手 skill</strong>列為第一次掃描的主要入口，使用固定版本的啟動程式與 v0.9.1 核心；桌面版是另一個入口。這裡的 skill 是交給具備本機工具能力的助手使用，不是把連結貼進一般聊天視窗，就會自動掃到你的電腦。</p>
+<ol>
+<li><strong>先只讀公開範例。</strong>打開範例報告，熟悉問題、來源與未測試範圍，還不用把公司系統全部加進去。</li>
+<li><strong>選一個你有權檢查的小範圍。</strong>例如一份自己的測試專案；先講清楚想了解金鑰、相依套件還是部署設定，不把「整合 25 工具」誤會成每一類風險都測過。</li>
+<li><strong>依官方版本化說明準備環境。</strong>核對來源、固定提交與平台要求，再確認實際計畫。本文不把安裝步驟和可執行檔複製成另一份容易過期的教學。</li>
+<li><strong>先讀完成度，再挑一項問題處理。</strong>修完保留前後的範圍與證據，確認這次真的有重做那一項檢查。</li>
+</ol>
+<p>網站檢查還有一個容易忽略的細節：文件說明，Nuclei 依<strong>同一個 origin，也就是協定、主機和連接埠</strong>界定範圍。輸入帶路徑的網址，不代表只會查那一個頁面。因此核准前，要理解工具實際準備檢查的範圍，而不是只看自己貼了哪段網址。</p>
+<p>本機專案檢查使用選定工作目錄的副本，不編譯或執行那個專案。它也不是「替整份 Git 歷史背書」：README 說明，這裡的 Gitleaks／TruffleHog 看目前檔案，不搜尋已刪除的歷史，也不拿找到的憑證去測試線上服務。</p>
+
+<h2 id="sharing">本機優先，不等於所有功能都離線、都免費</h2>
+<p>文件說明，本機程式碼檢查不會把專案上傳或執行；網站、雲端檢查則會連到你核准的服務，啟動與準備工具也可能需要下載。選用的模型行為檢查會呼叫指定模型服務，文件列出 54 個固定提示，可能產生服務商費用。不能把整套一概理解成「完全離線、永遠沒有外部請求」。</p>
+<p>分享報告時，也要分清<strong>遮蔽識別資訊</strong>和<strong>隱藏密碼、金鑰</strong>。v0.9.1 公開範例的兩種揭露程度，會保留不同的虛構系統背景；完整揭露不代表能還原匯出前已經濾掉的機密值。</p>
+<p>依匯出選項，HTML 可以帶原始報告 ZIP；另存成 PDF 則不包含那些附件。附檔和私密案件封存檔可能保留更多證據，不能只看主報告檔名寫著遮蔽，就把旁邊所有檔案一起寄出。先用瀏覽器開啟，核對這次究竟包含什麼，再選要交付哪一份。</p>
+
+<h2 id="reading">這次我實際核對了哪些內容？</h2>
+<ul>
+<li><strong>介紹頁與官方文件：</strong>用途、支援範圍、啟動方式、報告閱讀與匯出說明，以及 v0.9.1 範例的產製方式。</li>
+<li><strong>涵蓋範圍計算：</strong>閱讀 <code>coverage.rs</code>，確認完成度不是直接拿發現數量來代替。</li>
+<li><strong>問題分組：</strong>閱讀 <code>report_problem_groups.rs</code> 的資料結構與分組說明，確認保留成員發現及來源關聯。</li>
+<li><strong>本機副本：</strong>閱讀 <code>workspace_snapshot.rs</code> 的副本建立與唯讀處理段落；這是程式碼閱讀，不是實際執行隔離或完整安全審查。</li>
+</ul>
+<p>我沒有驗證所有工具的安裝、每種平台的操作體驗、偵測準確率或實際修復效果；也沒有將它接進自己的網站與雲端環境。原始碼有對應設計，和整套已通過實測，是兩種不同程度的證據。</p>
+
+<div class="takeaway"><h2 id="takeaway">我會怎麼看這份報告？</h2><p>先不急著問「有幾個紅字」。我會依序問：<strong>這次查了哪裡？適用的檢查完成了嗎？問題有沒有來源與證據？修完後，能不能在可比較的條件下再確認？</strong></p><p>這也是我覺得 AI Security Scanner 值得閱讀的地方：把不同工具的結果整理得能交接，也把目前還不知道的地方留下來。工具可以幫忙找問題、整理資訊，真正的判斷仍要回到範圍與證據。</p></div>
+<h2 id="sources">來源與延伸閱讀</h2><p class="source-note">查閱日期：2026.12.30。文件及程式碼固定於提交 <code>bde64f4855e2</code>；版本與功能可能改變，後續使用請再核對原專案。以下連結用來追溯本文依據。</p><ol class="source-links"><li><a href="https://orgslave.com/repos/TED-H-com/ai-security-scanner" target="_blank" rel="noopener noreferrer">原始介紹頁：自由工坊 Day 4</a></li><li><a href="https://github.com/TED-H-com/ai-security-scanner/tree/bde64f4855e2e2b9469738af4ef77ebdeec85be7/" target="_blank" rel="noopener noreferrer">原始專案與查閱版本</a></li><li><a href="https://github.com/TED-H-com/ai-security-scanner/blob/bde64f4855e2e2b9469738af4ef77ebdeec85be7/README.zh-TW.md" target="_blank" rel="noopener noreferrer">繁體中文 README</a></li><li><a href="https://github.com/TED-H-com/ai-security-scanner/blob/bde64f4855e2e2b9469738af4ef77ebdeec85be7/docs/scanning-scope.zh-TW.md" target="_blank" rel="noopener noreferrer">掃描範圍與限制</a></li><li><a href="https://github.com/TED-H-com/ai-security-scanner/blob/bde64f4855e2e2b9469738af4ef77ebdeec85be7/docs/results-and-exports.zh-TW.md" target="_blank" rel="noopener noreferrer">閱讀與分享結果</a></li><li><a href="https://github.com/TED-H-com/ai-security-scanner/blob/bde64f4855e2e2b9469738af4ef77ebdeec85be7/docs/samples/v0.9.1/README.zh-TW.md" target="_blank" rel="noopener noreferrer">v0.9.1 模擬範例的產製說明</a></li><li><a href="https://ted-h-com.github.io/ai-security-scanner/check-fixes-demo.html?lang=zh-TW" target="_blank" rel="noopener noreferrer">作者的修正前後示範</a></li><li><a href="https://github.com/TED-H-com/ai-security-scanner/blob/bde64f4855e2e2b9469738af4ef77ebdeec85be7/src-tauri/src/coverage.rs" target="_blank" rel="noopener noreferrer">涵蓋範圍計算原始碼</a></li><li><a href="https://github.com/TED-H-com/ai-security-scanner/blob/bde64f4855e2e2b9469738af4ef77ebdeec85be7/src-tauri/src/report_problem_groups.rs" target="_blank" rel="noopener noreferrer">問題分組原始碼</a></li><li><a href="https://github.com/TED-H-com/ai-security-scanner/blob/bde64f4855e2e2b9469738af4ef77ebdeec85be7/src-tauri/src/workspace_snapshot.rs" target="_blank" rel="noopener noreferrer">本機副本原始碼</a></li></ol><div class="article-bottom"><a href="../">← 所有實作筆記</a><a href="../../">韋銘個人網站 ↗</a></div></article>
+    <aside class="toc" aria-label="文章目錄"><h2>ON THIS PAGE</h2><ol><li><a href="#what">這套工具在幫什麼忙</a></li><li><a href="#coverage">沒發現問題，和沒查完不同</a></li><li><a href="#inventory">清單不等於漏洞數</a></li><li><a href="#compare">修好了，還要再看一次</a></li><li><a href="#start">想試用時，從哪裡開始</a></li><li><a href="#sharing">本機優先，不等於全程離線</a></li><li><a href="#reading">我實際核對了哪些內容</a></li><li><a href="#takeaway">我會怎麼看這份報告</a></li><li><a href="#sources">來源與延伸閱讀</a></li></ol></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 韋銘 / 實作筆記</span><a href="../">回到筆記列表 ↗</a></div></footer>
+</body>
+</html>

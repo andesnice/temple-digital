@@ -35,6 +35,8 @@ courses/para-basics/handout.md
 courses/para-basics/index.html
 index.html
 notes/ai-remember-progress/index.html
+notes/ai-security-scanner/article.css
+notes/ai-security-scanner/index.html
 notes/customers-tasks-notes/index.html
 notes/idle-distill/index.html
 notes/index.html

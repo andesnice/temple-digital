@@ -43,6 +43,7 @@ n8n 流程原始設定見 [workflows/notion-projects-public.json](workflows/noti
 - 資料流：整理公開稿 → 編輯文章 HTML（唯一公開原稿）→ 更新列表／首頁入口 → 桌機與手機驗證 → 提交 main → 既有 GitHub Pages 發布。沒有自動匯出內部筆記、Notion 或對話的流程。
 - 筆記分類沿用「踩坑紀錄、實作教學、工具心得、概念思考」；列表顯示實際文章與課程入口數，不製造空文章或重複分類頁。文章多了再加搜尋與篩選。
 - 客戶／待辦／筆記實作：`notes/customers-tasks-notes/index.html` 是去識別後的公開文章，說明三者分工、雙向關聯與既有提醒的保留界線；首頁、筆記列表與 sitemap 有入口。原私人 Notion 資料和自動化不在本repo，不提供即時存取、工單同步或自動匯出。公開原稿在本HTML維護，修改／撤回時一併維護入口及 sitemap。
+- AI Security Scanner 工具閱讀：`notes/ai-security-scanner/index.html` 是本文唯一公開原稿，依來源固定版本的文件與部分原始碼整理，明確區分模擬報告、作者實測示範與本站未執行掃描的界線；不安裝 scanner／skill、不讀私有專案或執行網路掃描。文章圖表是本站原創 HTML/CSS，`article.css` 只作用於這篇。首頁、列表、sitemap及公開清單已加入入口，撤回時同步移除。
 - 新文章複用既有文章骨架；更新標題、描述、canonical、日期、正文與目錄。所有站內網址用相對路徑，支援 GitHub Pages 的 `/temple-digital/` 子路徑。
 - Muse 文章同頁保留「9 步設定」與踩坑排查，操作順序由 `#setup` 進入，每步有完成判斷；案例自訂指令與平台內建能力分開說明，不另造一份重複教學。
 - 公開界線：去除 Token、私人身分／頻道／客戶資料；案例自述、官方規則、編輯建議與實測結果分清楚。公開筆記不是內部 STATUS 或可執行操作規範的替代品。
