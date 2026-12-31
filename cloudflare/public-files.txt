@@ -2,6 +2,7 @@ assets/home-motion.js
 assets/home.css
 assets/public-projects.js
 assets/share-card.png
+assets/weiming-avatar.png
 assets/workflow-demos.js
 cases/xuanmen-workflow/index.html
 courses/ai-basics/ai-basics-handout.md
