@@ -32,6 +32,9 @@ n8n 流程原始設定見 [workflows/notion-projects-public.json](workflows/noti
 
 ## 網站架構與筆記維護（架構正本）
 
+- 2026-12-31 首頁設計審閱：`design-preview/index.html` 是獨立、標明預覽且noindex的暫時審閱頁，未取代正式`index.html`。它是設計分支`design-personal-home-20261231`／`8f1e34c`的單檔內嵌匯出版，方便手機直接試用流程切換、需求選擇與原有虛構示範；不複製Notion公開清單、不發資料請求或寫儲存，清單改連回正式首頁。其他文章／課程／聯絡連結回既有正式路由。設計主題為「現場・系統・日常」，無代用肖像、虛構履歷或績效；原價格與保固不變。設計編輯回分支的首頁HTML與personal-home CSS／JS，不在預覽頁雙向維護；批准後整合正式首頁並同步撤下預覽及公開清單項目。本頁不加入導覽或sitemap。
+
+
 - 首頁主線：需求與三類服務 → 本機互動概念示範 → 既有旗艦案例／本人工作方式 → 合作流程／原價方案 → 即時公開專案與筆記。報名、對帳、派工為主軸；信眾關懷仍保留準備上線界線，不作首頁主打。`assets/home.css` 管首頁新版排版，原內嵌樣式維持舊內容相容。
 - 首頁動態：`assets/home-motion.js` 以 IntersectionObserver 與原生 Web Animations 提供一次性淡入／上移、示範狀態提示；`assets/home.css` 提供卡片與按鈕回饋。無外部套件、追蹤或資料請求；內容預設可見，停用 JS／不支援動畫仍可閱讀，`prefers-reduced-motion` 停用動態（即時切換亦取消執行中的動畫）。不改示範資料與即時專案載入契約。
 - 互動示範：`assets/workflow-demos.js`，僅頁面記憶體中的虛構方案／金額與三項任務；不讀寫正式資料、不發 API、不用 localStorage／cookie，重新整理或重設恢復。報名→標記核對只演示狀態，不代表收款；派工由同一訪客切換處理／檢核階段，不模擬正式授權。無 JS 保留流程說明，控制項停用。

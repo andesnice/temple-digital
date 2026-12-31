@@ -33,6 +33,7 @@ courses/okr-basics/weekly-check.svg
 courses/para-basics/course-data.js
 courses/para-basics/handout.md
 courses/para-basics/index.html
+design-preview/index.html
 index.html
 notes/ai-remember-progress/index.html
 notes/ai-security-scanner/article.css
