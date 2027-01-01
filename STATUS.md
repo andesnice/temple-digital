@@ -91,3 +91,10 @@
 - 更新前主資料夾 `STATUS.md` 有一段未提交的 idle-distill 自動整理紀錄，遠端沒有。已另存成 `STATUS.local-backup-20261224.md`（未追蹤檔，不會推上 GitHub），再還原 `STATUS.md` 做更新。使用者說「當記錄好了」，所以這個備份檔保留、不刪。
 - 使用者回報「實作筆記看不到頁面」。原因是直接雙擊開本機檔案（`file://`），`notes/xxx/` 這種資料夾式網址不會自動找 `index.html`。線上版三個筆記頁實測 HTTP 200，網站沒壞。要在本機預覽得用本機伺服器，使用者還沒要求。
 - 這輪沒有推任何東西到 GitHub，線上網站沒有變動。
+
+### 2026-12-28 22:38 自動整理（對話 42500699）
+- 新文章 `notes/ai-remember-progress/index.html`（讓 AI 不忘記做到哪：進度交給檔案，不交給對話）已完成：由 5 則筆記合成，含可整段複製丟給自己 AI 的指令；同步改 `notes/index.html`（共 7 篇）、`index.html`（首頁預覽三張）、`sitemap.xml`、`notes/styles.css`（長指令框手機自動換行）、`cloudflare/public-files.txt`（新增公開清單）。
+- 網站已搬到 Cloudflare（`pangyou.xyz`，Worker `weiming-personal-site`）；本機先從 GitHub 拉到最新、手動解首頁衝突後再接新文章。用 `npx -y wrangler@4` 登入並手動發布成功（版本 `d95235a4`，發布前版本 `930bdc1c` 可回退），正式站頁面、API、私有頁 404 都檢查過；commit `0e7c108`、`e402ede` 已推 main。
+- 使用者另一邊接通 GitHub 自動部署：推 `main` 會自動發布到 `pangyou.xyz`；筆電推的 `51a35bf` 也實測自動建置成功、新文章 200。`STATUS.md`、`MEMORY.md` 已改成「平常推 GitHub 自動部署，手動 wrangler 發布只當備援」，並提醒新頁面一定要加進 `cloudflare/public-files.txt`。
+- 使用者決定保留這台筆電的 Cloudflare 登入當備援（已記進 `MEMORY.md`）。
+- 還沒做：正式站手機版畫面未重拍（只在本機拍過）。
