@@ -98,3 +98,15 @@
 - 使用者另一邊接通 GitHub 自動部署：推 `main` 會自動發布到 `pangyou.xyz`；筆電推的 `51a35bf` 也實測自動建置成功、新文章 200。`STATUS.md`、`MEMORY.md` 已改成「平常推 GitHub 自動部署，手動 wrangler 發布只當備援」，並提醒新頁面一定要加進 `cloudflare/public-files.txt`。
 - 使用者決定保留這台筆電的 Cloudflare 登入當備援（已記進 `MEMORY.md`）。
 - 還沒做：正式站手機版畫面未重拍（只在本機拍過）。
+
+### 2027-01-01 09:11 自動整理（對話 c300d027）
+- 2027-01-01 使用者同意下載（「好，下載」）：總機已在 BAT 開「personal-site」對話，交代從 GitHub 抓個人網站更新（下載結果未驗證）
+- 本機有未處理的修改：交代先備份這台的 STATUS 進度檔再比對；內容衝突就停下問使用者留哪一份，不硬蓋、不刪檔、不部署、不推上 GitHub
+- 交辦單在 `D:/temples/_AI團隊/總機/tmp/20270101-pull-personal-site.txt`
+- 下一步：到「personal-site」工作區確認結果
+
+### 2027-01-01 09:11 自動整理（對話 41adb979）
+- 已用 `git pull --ff-only` 把本機更新到跟 GitHub 一致（`d396887`，共 5 筆）：12/30 新文章（筆記增為 8 篇）、12/31 起的首頁預覽版 `design-preview/index.html`（含大頭照）與 01/01 的預覽版介紹文字。正式首頁只換了筆記預覽卡，尚未換成新設計。
+- 本機 `STATUS.md` 未提交的內容保留，更新前後逐位元組相同；備份在 `D:/temples/_backup/personal-site-STATUS-20270101.md`，兩個舊備份檔未動。
+- 新文章、預覽版、大頭照線上網址回 HTTP 200；畫面排版未逐頁檢查（未驗證）。預覽版網址 `pangyou.xyz/design-preview/` 公開可開，只設定不讓搜尋引擎收錄。
+- 沒有 commit、push 或發布。上一筆自動整理的「到 personal-site 工作區確認結果」已完成。
